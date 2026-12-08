@@ -76,8 +76,8 @@ namespace InterfazGrafica
             DialogResult resultado = p.ShowDialog();
             if (resultado == DialogResult.OK)
             {
-                this.distanciaSeguridad = p.DistanciaSeguridad;
-                this.tiempoCiclo = p.TiempoCiclo;
+                this.distanciaSeguridad = p.GetDistanciaSeguridad();
+                this.tiempoCiclo = p.GetTiempoCiclo();
                 MessageBox.Show("Parámetros guardados correctamente:\nDistancia de seguridad: " + distanciaSeguridad + "\nTiempo de ciclo: " + tiempoCiclo);
             }
         }

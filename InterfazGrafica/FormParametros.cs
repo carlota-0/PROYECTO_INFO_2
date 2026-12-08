@@ -5,8 +5,8 @@ namespace InterfazGrafica
 {
     public partial class FormParametros : Form
     {
-        public double DistanciaSeguridad;
-        public double TiempoCiclo;
+        private double distanciaSeguridad;
+        private double tiempoCiclo;
 
         //Inicializa el formulario y configura el botón cancelar
         public FormParametros()
@@ -14,6 +14,18 @@ namespace InterfazGrafica
             InitializeComponent();
             btnCancelar.DialogResult = DialogResult.Cancel;
 
+        }
+
+        // Devuelve la distancia de seguridad introducida por el usuario (válida solo si se ha pulsado Aceptar)
+        public double GetDistanciaSeguridad()
+        {
+            return distanciaSeguridad;
+        }
+
+        // Devuelve el tiempo de ciclo introducido por el usuario (válido solo si se ha pulsado Aceptar)
+        public double GetTiempoCiclo()
+        {
+            return tiempoCiclo;
         }
 
         //Rellena los campos de parámetros con valores por defecto
@@ -35,9 +47,9 @@ namespace InterfazGrafica
             catch
             {
                 MessageBox.Show("Distancia de seguridad incorrecta, escribe un número");
-                return;  
+                return;
             }
-            if (distancia<= 0)
+            if (distancia <= 0)
             {
                 MessageBox.Show("Distancia de seguridad incorrecta, escribe un número mayor que 0");
                 return;
@@ -52,15 +64,15 @@ namespace InterfazGrafica
                 MessageBox.Show("Tiempo de ciclo incorrecto, escribe un número");
                 return;
             }
-            if (tiempo<= 0)
+            if (tiempo <= 0)
             {
                 MessageBox.Show("Tiempo de ciclo incorrecto, escribe un número mayor que 0");
                 return;
             }
 
             // Todo correcto: guardamos los valores y cerramos
-            DistanciaSeguridad = distancia;
-            TiempoCiclo = tiempo;
+            distanciaSeguridad = distancia;
+            tiempoCiclo = tiempo;
 
             DialogResult = DialogResult.OK;
             Close();

@@ -233,7 +233,8 @@ namespace InterfazGrafica
         {
             ReiniciarSimulacion();
         }
-
+        // Predice los conflictos futuros, muestra qué parejas de vuelos entrarán en conflicto 
+        //y las velocidades que se proponen para evitarlo (sin aplicarlas)
         private void btnPredecir_Click(object sender, EventArgs e)
         {
             List<string> conflictos = listaVuelos.DetectarConflictos(distanciaSeg);

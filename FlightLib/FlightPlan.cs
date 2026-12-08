@@ -5,7 +5,7 @@ namespace FlightLib
 {
     public class FlightPlan
     {
-       //ATRIBUTOS
+        //ATRIBUTOS
         private string id;
         private string company;
         private Position initialPosition;
@@ -27,23 +27,23 @@ namespace FlightLib
         }
 
         //GETTERS Y SETTERS
-        public string GetId() 
+        public string GetId()
         { return id; }
-        public void SetId(string id) 
+        public void SetId(string id)
         { this.id = id; }
         public string GetCompany()
         { return company; }
         public void SetCompany(string company)
         { this.company = company; }
-        public Position GetCurrentPosition() 
+        public Position GetCurrentPosition()
         { return currentPosition; }
-        public Position GetFinalPosition() 
+        public Position GetFinalPosition()
         { return finalPosition; }
-        public Position GetInitialPosition() 
+        public Position GetInitialPosition()
         { return initialPosition; }
-        public double GetVelocidad() 
+        public double GetVelocidad()
         { return velocidad; }
-        public void SetVelocidad(double velocidad) 
+        public void SetVelocidad(double velocidad)
         { this.velocidad = velocidad; }
 
 
@@ -148,23 +148,41 @@ namespace FlightLib
             return this.currentPosition.Distancia(b.GetCurrentPosition());
         }
 
-        // Comprueba si hay peligro de colisión con otro avión según la distancia de seguridad
+        // Comprueba si AHORA MISMO hay pérdida de separación entre este vuelo y el vuelo b
+        // (usa las posiciones actuales; no predice el futuro, de eso se encarga HabraConflicto).
+        // Cada avión tiene a su alrededor un círculo de radio distanciaSeguridad. Hay conflicto cuando
+        // los dos círculos se tocan o se solapan, es decir, cuando la distancia entre los dos aviones
+        // es menor que 2 * distanciaSeguridad.
+        // Parámetros: b (el otro vuelo), distanciaSeguridad (radio del círculo de cada avión).
+        // Devuelve: true si hay conflicto ahora mismo, false si no.
         public bool Conflicto(FlightPlan b, double distanciaSeguridad)
         {
-            return (this.Distancia(b) < distanciaSeguridad*2);
+            return (this.Distancia(b) < distanciaSeguridad * 2);
         }
 
 
-        // Utilizamos método de la derivada para simular lo que pasará
+        // Predice si en algún momento futuro habrá conflicto entre este vuelo y el vuelo b,
+        // suponiendo que los dos mantienen su velocidad y su dirección hacia su destino.
+        // Método: se calcula la posición y la velocidad de b RELATIVAS a este vuelo. Con ellas, la distancia
+        // entre los dos aviones es una función del tiempo; se iguala su derivada a cero para obtener el
+        // instante t_min de máximo acercamiento, y se comprueba si en ese instante la distancia es
+        // menor que la separación requerida (2 * distanciaSeguridad).
+        // Parámetros: b (el otro vuelo), distanciaSeguridad (radio del círculo de cada avión).
+        // Devuelve: true si hay conflicto ahora o lo habrá en el futuro, false si no.
         public bool HabraConflicto(FlightPlan b, double distanciaSeguridad)
         {
+            // Si ya hay pérdida de separación ahora mismo, no hace falta predecir nada
             if (this.Conflicto(b, distanciaSeguridad))
                 return true;
 
+            // Velocidad de este vuelo (A) separada en sus componentes X e Y:
+            // vector unitario hacia su destino (dxA/hipA, dyA/hipA) multiplicado por su velocidad.
+            // Se divide entre 60 igual que en el método Mover, para usar la misma unidad de tiempo.
             double dxA = finalPosition.GetX() - currentPosition.GetX();
             double dyA = finalPosition.GetY() - currentPosition.GetY();
             double hipA = Math.Sqrt(dxA * dxA + dyA * dyA);
 
+            // Si el vuelo ya está en su destino (hipA = 0) no se mueve, así que su velocidad es 0
             double vxA = 0;
             double vyA = 0;
             if (hipA > 0)
@@ -173,6 +191,7 @@ namespace FlightLib
                 vyA = (dyA / hipA) * (velocidad / 60.0);
             }
 
+            // Lo mismo para el otro vuelo (B)
             double dxB = b.GetFinalPosition().GetX() - b.GetCurrentPosition().GetX();
             double dyB = b.GetFinalPosition().GetY() - b.GetCurrentPosition().GetY();
             double hipB = Math.Sqrt(dxB * dxB + dyB * dyB);
@@ -185,11 +204,15 @@ namespace FlightLib
                 vyB = (dyB / hipB) * (b.GetVelocidad() / 60.0);
             }
 
+            // Posición relativa de A respecto a B (dX0, dY0) y velocidad relativa de A respecto a B (dVx, dVy).
+            // Si los dos mantienen su velocidad, la posición relativa en el instante t es (dX0 + dVx*t, dY0 + dVy*t)
             double dX0 = currentPosition.GetX() - b.GetCurrentPosition().GetX();
             double dY0 = currentPosition.GetY() - b.GetCurrentPosition().GetY();
             double dVx = vxA - vxB;
             double dVy = vyA - vyB;
 
+            // La distancia entre los dos vuelos depende del tiempo t. Su valor mínimo (el momento de máximo
+            // acercamiento) se obtiene igualando la derivada de la distancia a cero:
             // Derivada de la distancia igualada a cero (para buscar el tiempo mínimo)
             // Fórmula: t_min = -(dX0*dVx + dY0*dVy) / (dVx^2 + dVy^2)
             double denom = (dVx * dVx) + (dVy * dVy);
@@ -205,44 +228,52 @@ namespace FlightLib
             //Calculamos la distancia mínima que habrá en ese instante t_min
             double distX_min = dX0 + dVx * t_min;
             double distY_min = dY0 + dVy * t_min;
-            
+
             // Calculamos la distancia al cuadrado para ahorrar un Math.Sqrt()
             double distanciaMinimaAlCuadrado = (distX_min * distX_min) + (distY_min * distY_min);
 
             //Separación total requerida:
             double separacionRequerida = distanciaSeguridad * 2;
-            return distanciaMinimaAlCuadrado < (separacionRequerida*separacionRequerida);
+            return distanciaMinimaAlCuadrado < (separacionRequerida * separacionRequerida);
         }
 
         //RESOLUCIÓN DE CONFLICTOS
         //------------------------
 
-        //Busca velocidad alternativa para evitar conflict
+        // Busca una velocidad nueva para el vuelo b con la que ya no haya conflicto con este vuelo.
+        // Primero prueba a BAJAR la velocidad (95 %, 90 %, ... hasta el 10 % de la original) y, si ninguna
+        // sirve, prueba a SUBIRLA (105 %, 110 %, ... hasta el 200 %). Se devuelve la primera que funciona,
+        // de modo que se cambia la velocidad lo mínimo posible.
+        // Este método solo PROPONE: al terminar, b siempre vuelve a tener su velocidad original.
+        // Parámetros: b (vuelo cuya velocidad se quiere cambiar), distanciaSeguridad.
+        // Devuelve: la velocidad propuesta, o -1 si ninguna de las probadas evita el conflicto.
         public double ObtenerVelocidadPropuesta(FlightPlan b, double distanciaSeguridad)
         {
+            // Guardamos la velocidad original de b, porque la vamos a modificar temporalmente para probar
             double velocidadOriginal = b.GetVelocidad();
             int porcentaje = 95;
 
-            // Probar a bajar velocidad
+            // Probar a bajar velocidad: para cada porcentaje se cambia la velocidad de b y se comprueba
+            // si con ella ya no habría conflicto (en ese caso se restaura la original y se devuelve la propuesta)
             while (porcentaje >= 10)
             {
                 b.SetVelocidad(velocidadOriginal * porcentaje / 100.0);
                 if (this.HabraConflicto(b, distanciaSeguridad) == false)
                 {
-                    b.SetVelocidad(velocidadOriginal); 
+                    b.SetVelocidad(velocidadOriginal);
                     return velocidadOriginal * porcentaje / 100.0;
                 }
                 porcentaje = porcentaje - 5;
             }
 
-            // Probar a subir velocidad
+            // Probar a subir velocidad (solo si bajarla no ha servido), con el mismo procedimiento
             porcentaje = 105;
             while (porcentaje <= 200)
             {
                 b.SetVelocidad(velocidadOriginal * porcentaje / 100.0);
                 if (this.HabraConflicto(b, distanciaSeguridad) == false)
                 {
-                    b.SetVelocidad(velocidadOriginal); 
+                    b.SetVelocidad(velocidadOriginal);
                     return velocidadOriginal * porcentaje / 100.0;
                 }
                 porcentaje = porcentaje + 5;
@@ -251,10 +282,14 @@ namespace FlightLib
             b.SetVelocidad(velocidadOriginal);
             return -1;
         }
-        //Modifica la velocidad del vuelo b para resolver un futuro conflicto
+        // Modifica la velocidad del vuelo b para resolver un futuro conflicto con este vuelo.
+        // Usa ObtenerVelocidadPropuesta para buscar la velocidad y, si existe, la APLICA de verdad a b.
+        // Parámetros: b (vuelo cuya velocidad se cambia), distanciaSeguridad.
+        // Devuelve: true si se ha cambiado la velocidad de b, false si no había solución (b no cambia).
         public bool ResolverConflicto(FlightPlan b, double distanciaSeguridad)
         {
             double vPropuesta = ObtenerVelocidadPropuesta(b, distanciaSeguridad);
+            // ObtenerVelocidadPropuesta devuelve -1 si no hay solución; si es mayor que 0, la aplicamos
             if (vPropuesta > 0)
             {
                 b.SetVelocidad(vPropuesta);

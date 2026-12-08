@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 
@@ -162,15 +161,20 @@ namespace FlightLib
         //DETECCIÓN CONFLICTOS Y PROPUESTA
         //--------------------------------
 
-        //Detecta parejas de vuelos con conflicto futuro
+        // Detecta todas las parejas de vuelos de la lista que tendrán conflicto (ahora o en el futuro).
+        // Recorre cada pareja una sola vez y usa FlightPlan.HabraConflicto para decidir.
+        // Parámetros: distanciaSeguridad (radio del círculo de seguridad de cada avión).
+        // Devuelve: lista de textos con el formato "ID1 y ID2", uno por pareja en conflicto (vacía si no hay).
         public List<string> DetectarConflictos(double distanciaSeguridad)
         {
             List<string> conflictos = new List<string>();
 
             for (int i = 0; i < lista.Count; i++)
             {
+                // j empieza en i + 1 para no repetir parejas (A-B y B-A) ni comparar un vuelo consigo mismo
                 for (int j = i + 1; j < lista.Count; j++)
                 {
+                    // Si esta pareja tendrá conflicto, guardamos los identificadores de los dos vuelos
                     if (lista[i].HabraConflicto(lista[j], distanciaSeguridad))
                     {
                         conflictos.Add(lista[i].GetId() + " y " + lista[j].GetId());
@@ -181,7 +185,9 @@ namespace FlightLib
             return conflictos;
         }
 
-        // Comprueba si el vuelo situado en la posición indicada entra en conflicto futuro con algún otro vuelo de la lista (parámetros: índice y distancia de seguridad; devuelve true si hay conflicto)
+        // Comprueba si el vuelo situado en la posición indicada entra en conflicto futuro con algún otro vuelo de la lista.
+        // Se compara con todos los demás vuelos (k distinto de indice) y se para en cuanto se encuentra uno.
+        // Parámetros: indice (posición del vuelo en la lista), distanciaSeguridad. Devuelve: true si hay conflicto.
         private bool TieneConflictoConAlguno(int indice, double distanciaSeguridad)
         {
             FlightPlan vuelo = lista[indice];
@@ -200,21 +206,36 @@ namespace FlightLib
             return false;
         }
 
-        //Calcula velocidades propuestas para resolver conflictos
+        // Calcula una velocidad propuesta para cada vuelo con la que se resuelvan los conflictos.
+        // Funcionamiento:
+        //   1. Se guardan las velocidades originales de todos los vuelos.
+        //   2. Se hacen hasta 3 pasadas por la lista. En cada pasada, a cada vuelo que tenga conflicto
+        //      se le prueba a bajar su velocidad (95 % ... 10 %) y, si no sirve, a subirla (105 % ... 200 %).
+        //      Si alguna velocidad evita el conflicto, el vuelo se queda con ella para que los siguientes
+        //      vuelos ya tengan en cuenta ese cambio; si ninguna sirve, recupera su velocidad.
+        //   3. Se comprueba si con las velocidades obtenidas todavía quedan conflictos (parámetro resuelto).
+        //   4. Se guardan las velocidades propuestas y se devuelve cada vuelo a su velocidad original:
+        //      este método solo PROPONE, no cambia las velocidades de los vuelos.
+        // Parámetros: distanciaSeguridad; resuelto (salida): true si no queda ningún conflicto con las propuestas.
+        // Devuelve: array con la velocidad propuesta de cada vuelo, en el mismo orden que la lista.
         public double[] ProponerVelocidades(double distanciaSeguridad, out bool resuelto)
         {
             int cantidad = lista.Count;
 
+            // 1. Guardamos las velocidades originales para poder restaurarlas al final
             double[] velocidadesOriginales = new double[cantidad];
             for (int i = 0; i < cantidad; i++)
             {
                 velocidadesOriginales[i] = lista[i].GetVelocidad();
             }
 
+            // 2. Repetimos varias pasadas porque al cambiar la velocidad de un vuelo pueden aparecer
+            // o desaparecer conflictos con otros vuelos
             for (int pasada = 0; pasada < 3; pasada++)
             {
                 for (int i = 0; i < cantidad; i++)
                 {
+                    // Solo se modifica la velocidad de los vuelos que tienen conflicto
                     if (TieneConflictoConAlguno(i, distanciaSeguridad))
                     {
                         FlightPlan vuelo = lista[i];
@@ -255,6 +276,7 @@ namespace FlightLib
                 }
             }
 
+            // 3. Comprobamos si con las velocidades propuestas todavía quedan conflictos
             List<string> conflictosRestantes = DetectarConflictos(distanciaSeguridad);
 
             if (conflictosRestantes.Count == 0)
@@ -266,6 +288,7 @@ namespace FlightLib
                 resuelto = false;
             }
 
+            // 4. Guardamos las velocidades propuestas y devolvemos cada vuelo a su velocidad original
             double[] velocidadesPropuestas = new double[cantidad];
             for (int i = 0; i < cantidad; i++)
             {
@@ -277,18 +300,3 @@ namespace FlightLib
         }
     }
 }
-
-    
-
-        
-    
-
-    
-        
-
-           
-        
-
-    
-
-
