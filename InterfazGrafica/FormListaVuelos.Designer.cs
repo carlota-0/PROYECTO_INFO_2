@@ -33,6 +33,8 @@
             Compañía = new DataGridViewTextBoxColumn();
             Velocidad = new DataGridViewTextBoxColumn();
             actual = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
             lblTotal = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvLista).BeginInit();
             SuspendLayout();
@@ -40,12 +42,11 @@
             // dgvLista
             // 
             dgvLista.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvLista.Columns.AddRange(new DataGridViewColumn[] { ID, Compañía, Velocidad, actual });
-            dgvLista.Location = new Point(216, 84);
-            dgvLista.Margin = new Padding(2);
+            dgvLista.Columns.AddRange(new DataGridViewColumn[] { ID, Compañía, Velocidad, actual, Column1, Column2 });
+            dgvLista.Location = new Point(88, 110);
             dgvLista.Name = "dgvLista";
             dgvLista.RowHeadersWidth = 82;
-            dgvLista.Size = new Size(675, 425);
+            dgvLista.Size = new Size(1399, 544);
             dgvLista.TabIndex = 0;
             // 
             // ID
@@ -76,23 +77,37 @@
             actual.Name = "actual";
             actual.Width = 200;
             // 
+            // Column1
+            // 
+            Column1.HeaderText = "Teléfono";
+            Column1.MinimumWidth = 10;
+            Column1.Name = "Column1";
+            Column1.Width = 200;
+            // 
+            // Column2
+            // 
+            Column2.HeaderText = "Email";
+            Column2.MinimumWidth = 10;
+            Column2.Name = "Column2";
+            Column2.Width = 200;
+            // 
             // lblTotal
             // 
             lblTotal.AutoSize = true;
-            lblTotal.Location = new Point(553, 35);
+            lblTotal.Location = new Point(719, 45);
+            lblTotal.Margin = new Padding(4, 0, 4, 0);
             lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(59, 25);
+            lblTotal.Size = new Size(78, 32);
             lblTotal.TabIndex = 1;
             lblTotal.Text = "label1";
             // 
             // FormListaVuelos
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1114, 613);
+            ClientSize = new Size(1607, 785);
             Controls.Add(lblTotal);
             Controls.Add(dgvLista);
-            Margin = new Padding(2);
             Name = "FormListaVuelos";
             Text = "Lista de vuelos";
             Load += FormListaVuelos_Load;
@@ -104,10 +119,12 @@
         #endregion
 
         private DataGridView dgvLista;
+        private Label lblTotal;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn Compañía;
         private DataGridViewTextBoxColumn Velocidad;
         private DataGridViewTextBoxColumn actual;
-        private Label lblTotal;
+        private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn Column2;
     }
 }

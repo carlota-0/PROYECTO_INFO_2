@@ -63,7 +63,7 @@ namespace InterfazGrafica
                     pb.Click += new EventHandler(this.avion_Click);
 
                     panelEspacioAereo.Controls.Add(pb);
-                    dibujosAviones.Add(pb); 
+                    dibujosAviones.Add(pb);
                 }
             }
         }
@@ -314,10 +314,24 @@ namespace InterfazGrafica
         {
             PictureBox avionClicado = (PictureBox)sender;
             FlightPlan planSeleccionado = (FlightPlan)avionClicado.Tag;
+
+            Compania? datos = BuscarCompania(planSeleccionado.GetCompany());
+            string contacto;
+            if (datos == null)
+            {
+                contacto = "Contacto: compañía no registrada\n";
+            }
+            else
+            {
+                contacto = "Teléfono: " + datos.GetTelefono() + "\n" +
+                           "Email: " + datos.GetEmail() + "\n";
+            }
+
             string info = "DATOS DEL VUELO\n" +
                   "----------------------------------------\n" +
                   "Identificador: " + planSeleccionado.GetId() + "\n" +
                   "Compañía: " + planSeleccionado.GetCompany() + "\n" +
+                  contacto +
                   "Velocidad: " + planSeleccionado.GetVelocidad().ToString("F2") + "\n" +
                   "Posición actual: (" + planSeleccionado.GetCurrentPosition().GetX().ToString("F2") + ", " +
                                          planSeleccionado.GetCurrentPosition().GetY().ToString("F2") + ")\n\n" +
@@ -342,9 +356,8 @@ namespace InterfazGrafica
                 info = info + "No hay otros vuelos en el sector.";
             }
 
-            // 4. Mostramos el cuadro con toda la información
+            // Mostramos el cuadro con toda la información
             MessageBox.Show(info, "Información y Distancias - " + planSeleccionado.GetId(), MessageBoxButtons.OK, MessageBoxIcon.Information);
-
         }
         private void btnGuardar_Click(object sender, EventArgs e)
         {
@@ -383,7 +396,7 @@ namespace InterfazGrafica
             if (listaVuelos == null || listaVuelos.GetCount() == 0) return;
 
             Graphics graphics = e.Graphics;
-            Pen penTrayectoria = new Pen(Color.Gray,1);
+            Pen penTrayectoria = new Pen(Color.Gray, 1);
             Font fontID = new Font("Arial", 9, FontStyle.Bold);
             Brush brushID = Brushes.White;
 
@@ -421,7 +434,7 @@ namespace InterfazGrafica
                     bool enConflicto = false;
                     for (int j = 0; j < listaVuelos.GetCount(); j++)
                     {
-                        if (i != j) 
+                        if (i != j)
                         {
                             FlightPlan otroPlan = listaVuelos.GetFlightPlan(j);
                             if (otroPlan != null && plan.Conflicto(otroPlan, distanciaSeg))
@@ -459,6 +472,30 @@ namespace InterfazGrafica
                 }
             }
         }
-     
+
+
+        // Busca en la base de datos los datos de contacto de una compañía; devuelve null si no está registrada
+        private Compania BuscarCompania(string nombre)
+        {
+            GestionCompanias gc = new GestionCompanias();
+            try
+            {
+                if (!gc.Iniciar())
+                {
+                    return null;
+                }
+                return gc.Buscar(nombre);
+            }
+            catch
+            {
+                return null;
+            }
+            finally
+            {
+                gc.Cerrar();
+            }
+
+
+        }
     }
 }

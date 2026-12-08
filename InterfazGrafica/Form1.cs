@@ -88,7 +88,7 @@ namespace InterfazGrafica
             if (listaVuelos.GetFlightPlan(0) == null)
             {
                 MessageBox.Show(" Porfavor, introduce o carga primero los planes de vuelo");
-                return; 
+                return;
             }
             if (distanciaSeguridad <= 0 || tiempoCiclo <= 0)
             {
@@ -105,6 +105,12 @@ namespace InterfazGrafica
 
         private void Form1_Load(object sender, EventArgs e)
         {
+        }
+
+        private void menuCompanias_Click(object sender, EventArgs e)
+        {
+            FormCompanias f = new FormCompanias();
+            f.ShowDialog();
         }
     }
 }

@@ -22,11 +22,35 @@ namespace InterfazGrafica
         }
 
         // Añade una fila por cada vuelo del espacio aéreo y actualiza el contador
+        // Añade una fila por cada vuelo con los datos de su compañía y actualiza el contador
         private void CargarTabla()
         {
             if (listaVuelos == null)
             {
                 return;
+            }
+
+            // Cargamos las compañías una sola vez (clave: nombre sin distinguir mayúsculas)
+            Dictionary<string, Compania> companias = new Dictionary<string, Compania>(StringComparer.OrdinalIgnoreCase);
+            GestionCompanias gc = new GestionCompanias();
+            try
+            {
+                if (gc.Iniciar())
+                {
+                    List<Compania> todas = gc.ObtenerTodas();
+                    for (int i = 0; i < todas.Count; i++)
+                    {
+                        companias[todas[i].GetNombre()] = todas[i];
+                    }
+                }
+            }
+            catch
+            {
+                // Si falla la BD, los vuelos se muestran igualmente sin datos de contacto
+            }
+            finally
+            {
+                gc.Cerrar();
             }
 
             for (int i = 0; i < listaVuelos.GetCount(); i++)
@@ -36,8 +60,16 @@ namespace InterfazGrafica
                 string actual = "(" + plan.GetCurrentPosition().GetX().ToString("F2") + ", " +
                                       plan.GetCurrentPosition().GetY().ToString("F2") + ")";
 
+                string telefono = "No registrada";
+                string email = "No registrada";
+                if (companias.ContainsKey(plan.GetCompany()))
+                {
+                    telefono = companias[plan.GetCompany()].GetTelefono();
+                    email = companias[plan.GetCompany()].GetEmail();
+                }
+
                 dgvLista.Rows.Add(plan.GetId(), plan.GetCompany(),
-                                  plan.GetVelocidad().ToString("F2"), actual);
+                                  plan.GetVelocidad().ToString("F2"), actual, telefono, email);
             }
 
             dgvLista.ClearSelection();
