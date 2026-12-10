@@ -298,5 +298,47 @@ namespace FlightLib
 
             return velocidadesPropuestas;
         }
+        // GESTIÓN DE WAYPOINTS (PUNTOS PASIVOS)
+        //--------------------------------------
+
+        private List<Waypoint> waypoints = new List<Waypoint>();
+
+        public void AddWaypoint(Waypoint wp)
+        {
+            if (wp != null)
+            {
+                waypoints.Add(wp);
+            }
+        }
+
+        public void AddWaypoint(string nombre, double x, double y)
+        {
+            waypoints.Add(new Waypoint(nombre, x, y));
+        }
+
+        public int GetWaypointsCount()
+        {
+            return waypoints.Count;
+        }
+
+        public Waypoint GetWaypoint(int i)
+        {
+            if (i < 0 || i >= waypoints.Count)
+            {
+                return null;
+            }
+            return waypoints[i];
+        }
+
+        public List<Waypoint> GetWaypoints()
+        {
+            return waypoints;
+        }
+
+        public void LimpiarWaypoints()
+        {
+            waypoints.Clear();
+        }
     }
+
 }

@@ -138,6 +138,42 @@ namespace FlightLib
             this.currentPosition = new Position(initialPosition.GetX(), initialPosition.GetY());
             this.historialPosiciones.Clear(); //vacia su historial de movimientos
         }
+        // CAMBIO DE RUMBO Y WAYPOINTS
+        //-----------------------------
+
+        // Cambia la dirección del avión hacia un rumbo absoluto en grados
+        // (0° = derecha/este, 90° = abajo/sur en coordenadas del panel).
+        // Proyecta un nuevo punto objetivo lejano para que Mover(...) avance en esa dirección.
+        public void CambiarRumboGrados(double rumboGrados, double longitudTrayecto = 2000.0)
+        {
+            double rad = rumboGrados * Math.PI / 180.0;
+            double nuevoX = currentPosition.GetX() + longitudTrayecto * Math.Cos(rad);
+            double nuevoY = currentPosition.GetY() + longitudTrayecto * Math.Sin(rad);
+            this.finalPosition = new Position(nuevoX, nuevoY);
+        }
+
+        // Gira el rumbo actual del avión un número de grados relativos
+        // (positivo o negativo) respecto a su trayectoria actual hacia finalPosition.
+        public void GirarGradosRelativos(double deltaGrados, double longitudTrayecto = 2000.0)
+        {
+            double dx = finalPosition.GetX() - currentPosition.GetX();
+            double dy = finalPosition.GetY() - currentPosition.GetY();
+            double anguloActualRad = Math.Atan2(dy, dx);
+            double nuevoAnguloRad = anguloActualRad + (deltaGrados * Math.PI / 180.0);
+
+            double nuevoX = currentPosition.GetX() + longitudTrayecto * Math.Cos(nuevoAnguloRad);
+            double nuevoY = currentPosition.GetY() + longitudTrayecto * Math.Sin(nuevoAnguloRad);
+            this.finalPosition = new Position(nuevoX, nuevoY);
+        }
+
+        // Fija las coordenadas de un Waypoint como nuevo punto objetivo hacia el que avanzará el avión.
+        public void DirigirAWaypoint(Waypoint wp)
+        {
+            if (wp == null)
+                return;
+
+            this.finalPosition = new Position(wp.GetX(), wp.GetY());
+        }
 
         //CÁLCULO DISTANCIA Y DETECCIÓN CONFLICTOS
         //-----------------------------------------

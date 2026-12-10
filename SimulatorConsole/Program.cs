@@ -37,7 +37,9 @@ namespace SimulatorConsole
                 double fx = Convert.ToDouble(trozos[0]);
                 double fy = Convert.ToDouble(trozos[1]);
 
-                FlightPlan plan_a = new FlightPlan(identificador, ix, iy, fx, fy, velocidad);
+                Console.WriteLine("Escribe la velocidad");
+                velocidad = Convert.ToDouble(Console.ReadLine());
+                FlightPlan plan_a = new FlightPlan(identificador,"", ix, iy, fx, fy, velocidad);
 
 
                 Console.WriteLine("Escribe el identificador");
@@ -45,8 +47,7 @@ namespace SimulatorConsole
                 //   string nombre = Console.ReadLine();
                 identificador = Console.ReadLine(); ;
 
-                Console.WriteLine("Escribe la velocidad");
-                velocidad = Convert.ToDouble(Console.ReadLine());
+                
                 
 
                 
@@ -63,7 +64,7 @@ namespace SimulatorConsole
                 fx = Convert.ToDouble(trozos[0]);
                 fy = Convert.ToDouble(trozos[1]);
 
-                FlightPlan plan_b = new FlightPlan(identificador, ix, iy, fx, fy, velocidad);
+                FlightPlan plan_b = new FlightPlan(identificador,"", ix, iy, fx, fy, velocidad);
 
 
 
@@ -84,7 +85,7 @@ namespace SimulatorConsole
                 {
                     lista.Mover(tiempoCiclo);
                     
-                    lista.EscribeConsola();
+                    //lista.EscribeConsola();
 
                     if (plan_a.Conflicto(plan_b, distanciaSeguridad))
                     {

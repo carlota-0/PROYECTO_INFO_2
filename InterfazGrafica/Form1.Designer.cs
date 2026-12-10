@@ -35,6 +35,10 @@
             menuSimulacion = new ToolStripMenuItem();
             cargarPlanesDeVueloDesdeArchivoToolStripMenuItem = new ToolStripMenuItem();
             menuCompanias = new ToolStripMenuItem();
+            espacioAéreoToolStripMenuItem = new ToolStripMenuItem();
+            espacioToolStripMenuItem = new ToolStripMenuItem();
+            espacio2ToolStripMenuItem = new ToolStripMenuItem();
+            espacio3ToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -44,62 +48,89 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { menuOpciones });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Padding = new Padding(7, 2, 0, 2);
-            menuStrip1.Size = new Size(1268, 42);
+            menuStrip1.Padding = new Padding(5, 2, 0, 2);
+            menuStrip1.Size = new Size(975, 33);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
             // menuOpciones
             // 
-            menuOpciones.DropDownItems.AddRange(new ToolStripItem[] { menuPlanesVuelo, menuParametros, menuSimulacion, cargarPlanesDeVueloDesdeArchivoToolStripMenuItem, menuCompanias });
+            menuOpciones.DropDownItems.AddRange(new ToolStripItem[] { menuPlanesVuelo, menuParametros, menuSimulacion, cargarPlanesDeVueloDesdeArchivoToolStripMenuItem, menuCompanias, espacioAéreoToolStripMenuItem });
             menuOpciones.Name = "menuOpciones";
-            menuOpciones.Size = new Size(134, 38);
+            menuOpciones.Size = new Size(103, 29);
             menuOpciones.Text = "Opciones";
             menuOpciones.Click += menuOpciones_Click;
             // 
             // menuPlanesVuelo
             // 
             menuPlanesVuelo.Name = "menuPlanesVuelo";
-            menuPlanesVuelo.Size = new Size(547, 44);
+            menuPlanesVuelo.Size = new Size(410, 34);
             menuPlanesVuelo.Text = "Introducir planes de vuelo";
             menuPlanesVuelo.Click += menuPlanesVuelo_Click;
             // 
             // menuParametros
             // 
             menuParametros.Name = "menuParametros";
-            menuParametros.Size = new Size(547, 44);
+            menuParametros.Size = new Size(410, 34);
             menuParametros.Text = "Parámetros de vuelo";
             menuParametros.Click += menuParametros_Click;
             // 
             // menuSimulacion
             // 
             menuSimulacion.Name = "menuSimulacion";
-            menuSimulacion.Size = new Size(547, 44);
+            menuSimulacion.Size = new Size(410, 34);
             menuSimulacion.Text = "Iniciar simulación";
             menuSimulacion.Click += menuSimulacion_Click;
             // 
             // cargarPlanesDeVueloDesdeArchivoToolStripMenuItem
             // 
             cargarPlanesDeVueloDesdeArchivoToolStripMenuItem.Name = "cargarPlanesDeVueloDesdeArchivoToolStripMenuItem";
-            cargarPlanesDeVueloDesdeArchivoToolStripMenuItem.Size = new Size(547, 44);
+            cargarPlanesDeVueloDesdeArchivoToolStripMenuItem.Size = new Size(410, 34);
             cargarPlanesDeVueloDesdeArchivoToolStripMenuItem.Text = "Cargar planes de vuelo desde archivo";
             cargarPlanesDeVueloDesdeArchivoToolStripMenuItem.Click += cargarPlanesDeVueloDesdeArchivoToolStripMenuItem_Click;
             // 
             // menuCompanias
             // 
             menuCompanias.Name = "menuCompanias";
-            menuCompanias.Size = new Size(547, 44);
+            menuCompanias.Size = new Size(410, 34);
             menuCompanias.Text = "Compañías";
             menuCompanias.Click += menuCompanias_Click;
             // 
+            // espacioAéreoToolStripMenuItem
+            // 
+            espacioAéreoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { espacioToolStripMenuItem, espacio2ToolStripMenuItem, espacio3ToolStripMenuItem });
+            espacioAéreoToolStripMenuItem.Name = "espacioAéreoToolStripMenuItem";
+            espacioAéreoToolStripMenuItem.Size = new Size(410, 34);
+            espacioAéreoToolStripMenuItem.Text = "Espacio Aéreo";
+            // 
+            // espacioToolStripMenuItem
+            // 
+            espacioToolStripMenuItem.Name = "espacioToolStripMenuItem";
+            espacioToolStripMenuItem.Size = new Size(270, 34);
+            espacioToolStripMenuItem.Text = "Espacio_1";
+            espacioToolStripMenuItem.Click += espacioToolStripMenuItem_Click;
+            // 
+            // espacio2ToolStripMenuItem
+            // 
+            espacio2ToolStripMenuItem.Name = "espacio2ToolStripMenuItem";
+            espacio2ToolStripMenuItem.Size = new Size(270, 34);
+            espacio2ToolStripMenuItem.Text = "Espacio_2";
+            espacio2ToolStripMenuItem.Click += espacio2ToolStripMenuItem_Click;
+            // 
+            // espacio3ToolStripMenuItem
+            // 
+            espacio3ToolStripMenuItem.Name = "espacio3ToolStripMenuItem";
+            espacio3ToolStripMenuItem.Size = new Size(270, 34);
+            espacio3ToolStripMenuItem.Text = "Espacio_3";
+            espacio3ToolStripMenuItem.Click += espacio3ToolStripMenuItem_Click;
+            // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1268, 691);
+            ClientSize = new Size(975, 540);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
-            Margin = new Padding(4);
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
@@ -118,5 +149,9 @@
         private ToolStripMenuItem menuSimulacion;
         private ToolStripMenuItem cargarPlanesDeVueloDesdeArchivoToolStripMenuItem;
         private ToolStripMenuItem menuCompanias;
+        private ToolStripMenuItem espacioAéreoToolStripMenuItem;
+        private ToolStripMenuItem espacioToolStripMenuItem;
+        private ToolStripMenuItem espacio2ToolStripMenuItem;
+        private ToolStripMenuItem espacio3ToolStripMenuItem;
     }
 }

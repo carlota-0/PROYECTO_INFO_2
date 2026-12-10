@@ -9,6 +9,8 @@ namespace InterfazGrafica
         private FlightPlanList listaVuelos = new FlightPlanList();
         private double distanciaSeguridad = 0;
         private double tiempoCiclo = 0;
+
+        private int espacioAereoSeleccionado = 0;
         public Form1()
         {
             InitializeComponent();
@@ -96,6 +98,7 @@ namespace InterfazGrafica
                 return;
             }
             FormSimulacion formSim = new FormSimulacion(listaVuelos, this.distanciaSeguridad, this.tiempoCiclo);
+            formSim.EspacioAereoInicial = espacioAereoSeleccionado;
             formSim.ShowDialog();
         }
 
@@ -112,5 +115,22 @@ namespace InterfazGrafica
             FormCompanias f = new FormCompanias();
             f.ShowDialog();
         }
+
+        private void espacioToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            espacioAereoSeleccionado = 0;
+        }
+
+        private void espacio2ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            espacioAereoSeleccionado = 1;
+        }
+
+        private void espacio3ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            espacioAereoSeleccionado = 2;
+        }
+
+        
     }
 }

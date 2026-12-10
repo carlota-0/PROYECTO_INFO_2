@@ -13,6 +13,8 @@ namespace InterfazGrafica
         private double distanciaSeg;
         private FlightPlanList listaVuelos;
         private double tiempoCiclo;
+
+        public int EspacioAereoInicial = 0;
         private List<PictureBox> dibujosAviones = new List<PictureBox>();
 
         //inicializa el formulario de simulación con la lista de vuelos, distancia de seguridad y tiempo de ciclo
@@ -43,6 +45,8 @@ namespace InterfazGrafica
                 }
             }
             panelEspacioAereo.Invalidate();
+            ActualizarCombosRumbo();
+            CargarEspacioAereo(EspacioAereoInicial);
         }
 
         //Crea un PictureBox por cada vuelo de la lista y lo añade al panel del espacio aéreo
@@ -411,7 +415,7 @@ namespace InterfazGrafica
                 FlightPlan plan = listaVuelos.GetFlightPlan(i);
                 if (plan != null)
                 {
-                    Point ini = new Point((int)plan.GetInitialPosition().GetX() + centro, (int)plan.GetInitialPosition().GetY() + centro);
+                    Point ini = new Point((int)plan.GetCurrentPosition().GetX() + centro, (int)plan.GetCurrentPosition().GetY() + centro);
                     Point fin = new Point((int)plan.GetFinalPosition().GetX() + centro, (int)plan.GetFinalPosition().GetY() + centro);
 
                     int dx = fin.X - ini.X;
@@ -423,7 +427,44 @@ namespace InterfazGrafica
                 }
             }
             penTrayectoria.Dispose();
+            // Dibujar waypoints pasivos (si existen)
+            List<Waypoint> waypoints = listaVuelos.GetWaypoints();
+            if (waypoints != null && waypoints.Count > 0)
+            {
+                using (Pen penWp = new Pen(Color.Cyan, 2))
+                using (SolidBrush brushWp = new SolidBrush(Color.Cyan))
+                using (Font fontWp = new Font("Arial", 8, FontStyle.Bold))
+                {
+                    int radioWp = 6;
+                    for (int w = 0; w < waypoints.Count; w++)
+                    {
+                        Waypoint wp = waypoints[w];
+                        if (wp == null) continue;
 
+                        int wx = (int)Math.Round(wp.GetX()) + centro;
+                        int wy = (int)Math.Round(wp.GetY()) + centro;
+
+                        // Dibujamos un rombo sencillo + etiqueta para distinguirlo de los aviones
+                        Point[] rombo = new Point[]
+                        {
+                            new Point(wx, wy - radioWp),
+                            new Point(wx + radioWp, wy),
+                            new Point(wx, wy + radioWp),
+                            new Point(wx - radioWp, wy)
+                        };
+
+                        graphics.DrawPolygon(penWp, rombo);
+                        string textoWp = wp.GetNombre() ?? "";
+                        Font fuenteSegura = fontWp ?? SystemFonts.DefaultFont;
+                        Brush brochaSegura = brushWp ?? Brushes.Cyan;
+
+                        if (!string.IsNullOrEmpty(textoWp))
+                        {
+                            graphics.DrawString(textoWp, fuenteSegura, brushWp ?? Brushes.Cyan, wx + 8, wy - 6);
+                        }
+                    }
+                }
+            }
             //Dibujamos los círculos de seguridad y comprobamos conflictos
             for (int i = 0; i < listaVuelos.GetCount(); i++)
             {
@@ -497,6 +538,138 @@ namespace InterfazGrafica
             }
 
 
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void rbWaypoint_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAplicarRumbo_Click(object sender, EventArgs e)
+        {
+            // Aseguramos que la simulación esté pausada antes de cambiar el rumbo
+            PararAutomatica();
+
+            if (listaVuelos == null || cmbAvionRumbo.SelectedIndex < 0)
+            {
+                MessageBox.Show("Selecciona un avión primero.");
+                return;
+            }
+
+            FlightPlan avion = listaVuelos.GetFlightPlan(cmbAvionRumbo.SelectedIndex);
+            if (avion == null) return;
+
+            if (rbGrados.Checked)
+            {
+                if (double.TryParse(txtGrados.Text.Replace(',', '.'),
+                    System.Globalization.NumberStyles.Any,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out double grados))
+                {
+                    avion.CambiarRumboGrados(grados);
+                }
+                else
+                {
+                    MessageBox.Show("Introduce un valor numérico válido en grados.");
+                    return;
+                }
+            }
+            else if (rbWaypoint.Checked)
+            {
+                if (cmbWaypoint.SelectedIndex < 0)
+                {
+                    MessageBox.Show("No hay ningún waypoint seleccionado.");
+                    return;
+                }
+
+                Waypoint wp = listaVuelos.GetWaypoint(cmbWaypoint.SelectedIndex);
+                if (wp != null)
+                {
+                    avion.DirigirAWaypoint(wp);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Marca si quieres cambiar el rumbo por grados o hacia un waypoint.");
+                return;
+            }
+
+            panelEspacioAereo.Invalidate();
+        }
+
+        private void ActualizarCombosRumbo()
+        {
+            cmbAvionRumbo.Items.Clear();
+            if (listaVuelos != null)
+            {
+                for (int i = 0; i < listaVuelos.GetCount(); i++)
+                {
+                    FlightPlan p = listaVuelos.GetFlightPlan(i);
+                    if (p != null)
+                    {
+                        cmbAvionRumbo.Items.Add(p.GetId());
+                    }
+                }
+            }
+            if (cmbAvionRumbo.Items.Count > 0)
+                cmbAvionRumbo.SelectedIndex = 0;
+
+            cmbWaypoint.Items.Clear();
+            if (listaVuelos != null && listaVuelos.GetWaypoints() != null)
+            {
+                foreach (Waypoint wp in listaVuelos.GetWaypoints())
+                {
+                    if (wp != null)
+                    {
+                        cmbWaypoint.Items.Add(wp.GetNombre());
+                    }
+                }
+            }
+            if (cmbWaypoint.Items.Count > 0)
+                cmbWaypoint.SelectedIndex = 0;
+        }
+
+        private void radioButton1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        // Carga uno de los 3 espacios aéreos predefinidos con su red de waypoints
+
+        private void CargarEspacioAereo(int indiceEspacio)
+        {
+            if (listaVuelos == null) return;
+
+            listaVuelos.LimpiarWaypoints();
+
+            switch (indiceEspacio)
+            {
+                case 0:
+                    listaVuelos.AddWaypoint("WP_N1", 220, 90);
+                    listaVuelos.AddWaypoint("WP_C1", 500, 280);
+                    listaVuelos.AddWaypoint("WP_S1", 780, 460);
+                    break;
+
+                case 1:
+                    listaVuelos.AddWaypoint("WP_O2", 140, 320);
+                    listaVuelos.AddWaypoint("WP_M2", 480, 140);
+                    listaVuelos.AddWaypoint("WP_E2", 860, 300);
+                    break;
+
+                case 2:
+                    listaVuelos.AddWaypoint("WP_A3", 260, 430);
+                    listaVuelos.AddWaypoint("WP_B3", 540, 390);
+                    listaVuelos.AddWaypoint("WP_C3", 760, 150);
+                    break;
+            }
+
+            ActualizarCombosRumbo();
+            panelEspacioAereo.Invalidate();
         }
     }
 }
