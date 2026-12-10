@@ -86,9 +86,14 @@ namespace InterfazGrafica
 
                 if (plan != null)
                 {
-                    pb.Location = new Point((int)plan.GetCurrentPosition().GetX(), (int)plan.GetCurrentPosition().GetY());
+                    double x = plan.GetCurrentPosition().GetX();
+                    double y = plan.GetCurrentPosition().GetY();
+                    pb.Location = new Point((int)x, (int)y);
 
-                    if (!plan.EstaDestino())
+                    bool fueraDePanel = x < -20 || x > panelEspacioAereo.Width + 20 ||
+                                        y < -20 || y > panelEspacioAereo.Height + 20;
+
+                    if (!plan.EstaDestino() && !fueraDePanel)
                     {
                         todosHanLlegado = false;
                     }
@@ -113,12 +118,12 @@ namespace InterfazGrafica
             for (int i = 0; i < listaVuelos.GetCount(); i++)
             {
                 FlightPlan plan = listaVuelos.GetFlightPlan(i);
-                if (plan != null)
+                if (plan != null && !plan.EstaDestino())
                 {
                     for (int j = i + 1; j < listaVuelos.GetCount(); j++)
                     {
                         FlightPlan otroPlan = listaVuelos.GetFlightPlan(j);
-                        if (otroPlan != null && plan.Conflicto(otroPlan, distanciaSeg))
+                        if (otroPlan != null && !otroPlan.EstaDestino() && plan.Conflicto(otroPlan, distanciaSeg))
                         {
                             hayConflicto = true;
                         }
@@ -220,7 +225,14 @@ namespace InterfazGrafica
                 while (i < listaVuelos.GetCount())
                 {
                     FlightPlan plan = listaVuelos.GetFlightPlan(i);
-                    dibujosAviones[i].Location = new Point((int)plan.GetCurrentPosition().GetX(), (int)plan.GetCurrentPosition().GetY());
+                    if (plan != null)
+                    {
+                        double x = plan.GetCurrentPosition().GetX();
+                        double y = plan.GetCurrentPosition().GetY();
+                        dibujosAviones[i].Location = new Point((int)x, (int)y);
+                        dibujosAviones[i].Visible = (x >= -20 && x <= panelEspacioAereo.Width + 20 &&
+                                                     y >= -20 && y <= panelEspacioAereo.Height + 20);
+                    }
                     i++;
                 }
                 ActualizarEstadoAlarma();
@@ -415,15 +427,32 @@ namespace InterfazGrafica
                 FlightPlan plan = listaVuelos.GetFlightPlan(i);
                 if (plan != null)
                 {
-                    Point ini = new Point((int)plan.GetCurrentPosition().GetX() + centro, (int)plan.GetCurrentPosition().GetY() + centro);
-                    Point fin = new Point((int)plan.GetFinalPosition().GetX() + centro, (int)plan.GetFinalPosition().GetY() + centro);
+                    double curX = plan.GetCurrentPosition().GetX() + centro;
+                    double curY = plan.GetCurrentPosition().GetY() + centro;
+                    double finX = plan.GetFinalPosition().GetX() + centro;
+                    double finY = plan.GetFinalPosition().GetY() + centro;
 
-                    int dx = fin.X - ini.X;
-                    int dy = fin.Y - ini.Y;
-                    Point bordeIni = new Point(ini.X - dx * 100, ini.Y - dy * 100);
-                    Point bordeFin = new Point(ini.X + dx * 100, ini.Y + dy * 100);
+                    double dx = finX - curX;
+                    double dy = finY - curY;
+                    double modulo = Math.Sqrt(dx * dx + dy * dy);
 
-                    graphics.DrawLine(penTrayectoria, bordeIni, bordeFin);
+                    if (modulo > 0.0001)
+                    {
+                        double dirX = dx / modulo;
+                        double dirY = dy / modulo;
+                        double longitud = 2000.0;
+
+                        Point bordeIni = new Point(
+                            (int)Math.Round(curX - dirX * longitud),
+                            (int)Math.Round(curY - dirY * longitud)
+                        );
+                        Point bordeFin = new Point(
+                            (int)Math.Round(curX + dirX * longitud),
+                            (int)Math.Round(curY + dirY * longitud)
+                        );
+
+                        graphics.DrawLine(penTrayectoria, bordeIni, bordeFin);
+                    }
                 }
             }
             penTrayectoria.Dispose();
@@ -473,44 +502,48 @@ namespace InterfazGrafica
 
                 if (plan != null)
                 {
-                    bool enConflicto = false;
-                    for (int j = 0; j < listaVuelos.GetCount(); j++)
+                    if (!plan.EstaDestino())
                     {
-                        if (i != j)
+                        bool enConflicto = false;
+                        for (int j = 0; j < listaVuelos.GetCount(); j++)
                         {
-                            FlightPlan otroPlan = listaVuelos.GetFlightPlan(j);
-                            if (otroPlan != null && plan.Conflicto(otroPlan, distanciaSeg))
+                            if (i != j)
                             {
-                                enConflicto = true;
-                                break;
+                                FlightPlan otroPlan = listaVuelos.GetFlightPlan(j);
+                                if (otroPlan != null && !otroPlan.EstaDestino() && plan.Conflicto(otroPlan, distanciaSeg))
+                                {
+                                    enConflicto = true;
+                                    break;
+                                }
                             }
+                        }
+
+                        Color colorCirculo;
+                        int grosor;
+
+                        if (enConflicto)
+                        {
+                            colorCirculo = Color.Red;
+                            grosor = 3;
+                            pb.BackColor = Color.Red;
+                        }
+                        else
+                        {
+                            colorCirculo = Color.Green;
+                            grosor = 2;
+                            pb.BackColor = Color.Blue;
+                        }
+
+                        using (Pen penSeguridad = new Pen(colorCirculo, grosor))
+                        {
+                            int centroX = pb.Location.X + mitadAvion;
+                            int centroY = pb.Location.Y + mitadAvion;
+
+                            graphics.DrawEllipse(penSeguridad, centroX - radioSeguridad, centroY - radioSeguridad, radioSeguridad * 2, radioSeguridad * 2);
                         }
                     }
 
-                    Color colorCirculo;
-                    int grosor;
-
-                    if (enConflicto)
-                    {
-                        colorCirculo = Color.Red;
-                        grosor = 3;
-                        pb.BackColor = Color.Red;
-                    }
-                    else
-                    {
-                        colorCirculo = Color.Green;
-                        grosor = 2;
-                        pb.BackColor = Color.Blue;
-                    }
-
-                    Pen penSeguridad = new Pen(colorCirculo, grosor);
-                    int centroX = pb.Location.X + mitadAvion;
-                    int centroY = pb.Location.Y + mitadAvion;
-
-                    graphics.DrawEllipse(penSeguridad, centroX - radioSeguridad, centroY - radioSeguridad, radioSeguridad * 2, radioSeguridad * 2);
                     graphics.DrawString(plan.GetId(), fontID, brushID, pb.Location.X + 22, pb.Location.Y - 5);
-
-                    penSeguridad.Dispose();
                 }
             }
         }
@@ -572,6 +605,7 @@ namespace InterfazGrafica
                     out double grados))
                 {
                     avion.CambiarRumboGrados(grados);
+                    avion.ExtenderHastaBordeSector(panelEspacioAereo.Width, panelEspacioAereo.Height);
                 }
                 else
                 {

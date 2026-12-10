@@ -13,6 +13,7 @@ namespace FlightLib
         private Position finalPosition;
         private double velocidad;
         private Stack<Position> historialPosiciones;
+        private Stack<Position> historialDestinos;
 
         //CONSTRUCTORES
         public FlightPlan(string id, string company, double cpx, double cpy, double fpx, double fpy, double velocidad)
@@ -24,6 +25,7 @@ namespace FlightLib
             this.finalPosition = new Position(fpx, fpy);
             this.velocidad = velocidad;
             this.historialPosiciones = new Stack<Position>();
+            this.historialDestinos = new Stack<Position>();
         }
 
         //GETTERS Y SETTERS
@@ -95,6 +97,7 @@ namespace FlightLib
                 return;
 
             historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
+            historialDestinos.Push(new Position(finalPosition.GetX(), finalPosition.GetY()));
 
             //Calculamos la distancia recorrida en el tiempo dado
             double distancia = tiempo * this.velocidad / 60;
@@ -120,6 +123,10 @@ namespace FlightLib
             if (historialPosiciones.Count > 0)
             {
                 currentPosition = historialPosiciones.Pop();
+                if (historialDestinos.Count > 0)
+                {
+                    finalPosition = historialDestinos.Pop();
+                }
                 return true;
             }
             return false;
@@ -137,6 +144,7 @@ namespace FlightLib
         {
             this.currentPosition = new Position(initialPosition.GetX(), initialPosition.GetY());
             this.historialPosiciones.Clear(); //vacia su historial de movimientos
+            this.historialDestinos.Clear();
         }
         // CAMBIO DE RUMBO Y WAYPOINTS
         //-----------------------------
@@ -149,6 +157,8 @@ namespace FlightLib
             double rad = rumboGrados * Math.PI / 180.0;
             double nuevoX = currentPosition.GetX() + longitudTrayecto * Math.Cos(rad);
             double nuevoY = currentPosition.GetY() + longitudTrayecto * Math.Sin(rad);
+            historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
+            historialDestinos.Push(new Position(finalPosition.GetX(), finalPosition.GetY()));
             this.finalPosition = new Position(nuevoX, nuevoY);
         }
 
@@ -163,16 +173,38 @@ namespace FlightLib
 
             double nuevoX = currentPosition.GetX() + longitudTrayecto * Math.Cos(nuevoAnguloRad);
             double nuevoY = currentPosition.GetY() + longitudTrayecto * Math.Sin(nuevoAnguloRad);
+            historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
+            historialDestinos.Push(new Position(finalPosition.GetX(), finalPosition.GetY()));
             this.finalPosition = new Position(nuevoX, nuevoY);
         }
 
         // Fija las coordenadas de un Waypoint como nuevo punto objetivo hacia el que avanzará el avión.
         public void DirigirAWaypoint(Waypoint wp)
         {
-            if (wp == null)
+            if (wp == null || this.currentPosition == null)
                 return;
 
-            this.finalPosition = new Position(wp.GetX(), wp.GetY());
+            double curX = this.currentPosition.GetX();
+            double curY = this.currentPosition.GetY();
+
+            double dx = wp.GetX() - curX;
+            double dy = wp.GetY() - curY;
+            double longitud = Math.Sqrt(dx * dx + dy * dy);
+
+            if (longitud <= 0.0001)
+                return;
+
+            // Vector unitario hacia el waypoint
+            double dirX = dx / longitud;
+            double dirY = dy / longitud;
+
+            // Proyectamos lejos en esa dirección para que no se pare en el waypoint y siga hasta el borde
+            double distanciaBorde = 2000.0;
+            double finX = curX + dirX * distanciaBorde;
+            double finY = curY + dirY * distanciaBorde;
+            historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
+            historialDestinos.Push(new Position(finalPosition.GetX(), finalPosition.GetY()));
+            this.finalPosition = new Position(finX, finY);
         }
 
         //CÁLCULO DISTANCIA Y DETECCIÓN CONFLICTOS

@@ -119,16 +119,34 @@ namespace InterfazGrafica
         private void espacioToolStripMenuItem_Click(object sender, EventArgs e)
         {
             espacioAereoSeleccionado = 0;
+            MessageBox.Show(
+    "Espacio aéreo seleccionado correctamente.",
+    "Espacio aéreo",
+    MessageBoxButtons.OK,
+    MessageBoxIcon.Information
+);
         }
 
         private void espacio2ToolStripMenuItem_Click(object sender, EventArgs e)
         {
             espacioAereoSeleccionado = 1;
+            MessageBox.Show(
+    "Espacio aéreo seleccionado correctamente.",
+    "Espacio aéreo",
+    MessageBoxButtons.OK,
+    MessageBoxIcon.Information
+);
         }
 
         private void espacio3ToolStripMenuItem_Click(object sender, EventArgs e)
         {
             espacioAereoSeleccionado = 2;
+            MessageBox.Show(
+    "Espacio aéreo seleccionado correctamente.",
+    "Espacio aéreo",
+    MessageBoxButtons.OK,
+    MessageBoxIcon.Information
+);
         }
 
         
