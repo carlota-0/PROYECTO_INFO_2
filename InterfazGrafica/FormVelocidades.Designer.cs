@@ -41,11 +41,11 @@
             // 
             dgvVelocidades.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvVelocidades.Columns.AddRange(new DataGridViewColumn[] { colID, colVelocidad });
-            dgvVelocidades.Location = new Point(42, 88);
-            dgvVelocidades.Margin = new Padding(2);
+            dgvVelocidades.Location = new Point(38, 63);
+            dgvVelocidades.Margin = new Padding(2, 1, 2, 1);
             dgvVelocidades.Name = "dgvVelocidades";
             dgvVelocidades.RowHeadersWidth = 82;
-            dgvVelocidades.Size = new Size(484, 205);
+            dgvVelocidades.Size = new Size(436, 148);
             dgvVelocidades.TabIndex = 0;
             // 
             // colID
@@ -64,21 +64,23 @@
             // 
             // textBox1
             // 
-            textBox1.BackColor = Color.Lavender;
-            textBox1.Location = new Point(147, 37);
-            textBox1.Margin = new Padding(2);
+            textBox1.BackColor = SystemColors.ActiveCaptionText;
+            textBox1.BorderStyle = BorderStyle.None;
+            textBox1.ForeColor = SystemColors.Window;
+            textBox1.Location = new Point(143, 23);
+            textBox1.Margin = new Padding(2, 1, 2, 1);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(270, 31);
+            textBox1.Size = new Size(243, 21);
             textBox1.TabIndex = 1;
             textBox1.Text = "VELOCIDADES DE LOS AVIONES";
             // 
             // btnAceptar
             // 
             btnAceptar.BackColor = SystemColors.ButtonHighlight;
-            btnAceptar.Location = new Point(109, 325);
-            btnAceptar.Margin = new Padding(2);
+            btnAceptar.Location = new Point(112, 243);
+            btnAceptar.Margin = new Padding(2, 1, 2, 1);
             btnAceptar.Name = "btnAceptar";
-            btnAceptar.Size = new Size(145, 44);
+            btnAceptar.Size = new Size(130, 32);
             btnAceptar.TabIndex = 2;
             btnAceptar.Text = "Aceptar";
             btnAceptar.UseVisualStyleBackColor = false;
@@ -86,10 +88,10 @@
             // 
             // btnCerrar
             // 
-            btnCerrar.Location = new Point(285, 325);
-            btnCerrar.Margin = new Padding(2);
+            btnCerrar.Location = new Point(271, 243);
+            btnCerrar.Margin = new Padding(2, 1, 2, 1);
             btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(145, 44);
+            btnCerrar.Size = new Size(130, 32);
             btnCerrar.TabIndex = 3;
             btnCerrar.Text = "Cerrar";
             btnCerrar.UseVisualStyleBackColor = true;
@@ -97,14 +99,16 @@
             // 
             // FormVelocidades
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(9F, 18F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(581, 439);
+            BackColor = SystemColors.ActiveCaptionText;
+            ClientSize = new Size(523, 316);
             Controls.Add(btnCerrar);
             Controls.Add(btnAceptar);
             Controls.Add(textBox1);
             Controls.Add(dgvVelocidades);
-            Margin = new Padding(2);
+            Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Margin = new Padding(2, 1, 2, 1);
             Name = "FormVelocidades";
             Text = "FormVelocidades";
             Load += FormVelocidades_Load;

@@ -54,118 +54,134 @@
             // Vuelo1
             // 
             Vuelo1.AutoSize = true;
-            Vuelo1.Location = new Point(57, 109);
+            Vuelo1.ForeColor = SystemColors.ControlLightLight;
+            Vuelo1.Location = new Point(51, 78);
             Vuelo1.Name = "Vuelo1";
-            Vuelo1.Size = new Size(72, 25);
+            Vuelo1.Size = new Size(71, 18);
             Vuelo1.TabIndex = 0;
             Vuelo1.Text = "Vuelo 1";
             // 
             // Vuelo2
             // 
             Vuelo2.AutoSize = true;
-            Vuelo2.Location = new Point(57, 164);
+            Vuelo2.ForeColor = SystemColors.ControlLightLight;
+            Vuelo2.Location = new Point(51, 118);
             Vuelo2.Name = "Vuelo2";
-            Vuelo2.Size = new Size(72, 25);
+            Vuelo2.Size = new Size(71, 18);
             Vuelo2.TabIndex = 1;
             Vuelo2.Text = "Vuelo 2";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(189, 68);
+            label3.ForeColor = SystemColors.ControlLightLight;
+            label3.Location = new Point(174, 41);
             label3.Name = "label3";
-            label3.Size = new Size(30, 25);
+            label3.Size = new Size(26, 18);
             label3.TabIndex = 2;
             label3.Text = "ID";
             // 
             // XYinicial
             // 
             XYinicial.AutoSize = true;
-            XYinicial.Location = new Point(446, 68);
+            XYinicial.ForeColor = SystemColors.ControlLightLight;
+            XYinicial.Location = new Point(392, 41);
             XYinicial.Name = "XYinicial";
-            XYinicial.Size = new Size(91, 25);
+            XYinicial.Size = new Size(125, 18);
             XYinicial.TabIndex = 3;
-            XYinicial.Text = "(x,y) inicial";
+            XYinicial.Text = "(x,y) INICIAL";
             // 
             // XYfinal
             // 
             XYfinal.AutoSize = true;
-            XYfinal.Location = new Point(578, 68);
+            XYfinal.ForeColor = SystemColors.ControlLightLight;
+            XYfinal.Location = new Point(529, 41);
             XYfinal.Name = "XYfinal";
-            XYfinal.Size = new Size(81, 25);
+            XYfinal.Size = new Size(107, 18);
             XYfinal.TabIndex = 4;
-            XYfinal.Text = "(x,y) final";
+            XYfinal.Text = "(x,y) FINAL";
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(709, 68);
+            label6.ForeColor = SystemColors.ControlLightLight;
+            label6.Location = new Point(662, 41);
             label6.Name = "label6";
-            label6.Size = new Size(89, 25);
+            label6.Size = new Size(89, 18);
             label6.TabIndex = 5;
-            label6.Text = "Velocidad";
+            label6.Text = "VELOCIDAD";
             // 
             // textID1
             // 
-            textID1.Location = new Point(155, 103);
+            textID1.Location = new Point(140, 74);
+            textID1.Margin = new Padding(3, 2, 3, 2);
             textID1.Name = "textID1";
-            textID1.Size = new Size(104, 31);
+            textID1.Size = new Size(94, 28);
             textID1.TabIndex = 6;
             // 
             // textID2
             // 
-            textID2.Location = new Point(155, 158);
+            textID2.Location = new Point(140, 114);
+            textID2.Margin = new Padding(3, 2, 3, 2);
             textID2.Name = "textID2";
-            textID2.Size = new Size(104, 31);
+            textID2.Size = new Size(94, 28);
             textID2.TabIndex = 7;
             // 
             // textVelocidad2
             // 
-            textVelocidad2.Location = new Point(709, 158);
+            textVelocidad2.Location = new Point(657, 114);
+            textVelocidad2.Margin = new Padding(3, 2, 3, 2);
             textVelocidad2.Name = "textVelocidad2";
-            textVelocidad2.Size = new Size(104, 31);
+            textVelocidad2.Size = new Size(94, 28);
             textVelocidad2.TabIndex = 8;
             // 
             // textVelocidad1
             // 
-            textVelocidad1.Location = new Point(709, 103);
+            textVelocidad1.Location = new Point(657, 74);
+            textVelocidad1.Margin = new Padding(3, 2, 3, 2);
             textVelocidad1.Name = "textVelocidad1";
-            textVelocidad1.Size = new Size(104, 31);
+            textVelocidad1.Size = new Size(94, 28);
             textVelocidad1.TabIndex = 9;
             // 
             // Fin2
             // 
-            Fin2.Location = new Point(578, 158);
+            Fin2.Location = new Point(534, 116);
+            Fin2.Margin = new Padding(3, 2, 3, 2);
             Fin2.Name = "Fin2";
-            Fin2.Size = new Size(104, 31);
+            Fin2.Size = new Size(102, 28);
             Fin2.TabIndex = 10;
             // 
             // Fin1
             // 
-            Fin1.Location = new Point(578, 103);
+            Fin1.Location = new Point(534, 74);
+            Fin1.Margin = new Padding(3, 2, 3, 2);
             Fin1.Name = "Fin1";
-            Fin1.Size = new Size(104, 31);
+            Fin1.Size = new Size(102, 28);
             Fin1.TabIndex = 11;
             // 
             // Ini2
             // 
-            Ini2.Location = new Point(446, 158);
+            Ini2.Location = new Point(392, 115);
+            Ini2.Margin = new Padding(3, 2, 3, 2);
             Ini2.Name = "Ini2";
-            Ini2.Size = new Size(104, 31);
+            Ini2.Size = new Size(125, 28);
             Ini2.TabIndex = 12;
             // 
             // Ini1
             // 
-            Ini1.Location = new Point(446, 103);
+            Ini1.Location = new Point(392, 75);
+            Ini1.Margin = new Padding(3, 2, 3, 2);
             Ini1.Name = "Ini1";
-            Ini1.Size = new Size(104, 31);
+            Ini1.Size = new Size(125, 28);
             Ini1.TabIndex = 13;
+            Ini1.TextChanged += Ini1_TextChanged;
             // 
             // btnAceptar
             // 
-            btnAceptar.Location = new Point(395, 247);
+            btnAceptar.Location = new Point(375, 191);
+            btnAceptar.Margin = new Padding(3, 2, 3, 2);
             btnAceptar.Name = "btnAceptar";
-            btnAceptar.Size = new Size(112, 34);
+            btnAceptar.Size = new Size(136, 52);
             btnAceptar.TabIndex = 14;
             btnAceptar.Text = "Aceptar";
             btnAceptar.UseVisualStyleBackColor = true;
@@ -173,50 +189,58 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(570, 247);
+            btnCancelar.Location = new Point(552, 191);
+            btnCancelar.Margin = new Padding(3, 2, 3, 2);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(112, 34);
+            btnCancelar.Size = new Size(125, 52);
             btnCancelar.TabIndex = 15;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
             // 
             // btnDefecto
             // 
-            btnDefecto.Location = new Point(227, 247);
+            btnDefecto.BackColor = SystemColors.ControlLightLight;
+            btnDefecto.Location = new Point(181, 191);
+            btnDefecto.Margin = new Padding(3, 2, 3, 2);
             btnDefecto.Name = "btnDefecto";
-            btnDefecto.Size = new Size(112, 34);
+            btnDefecto.Size = new Size(146, 52);
             btnDefecto.TabIndex = 0;
             btnDefecto.Text = "Por defecto";
+            btnDefecto.UseVisualStyleBackColor = false;
             btnDefecto.Click += btnDefecto_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(298, 68);
+            label1.ForeColor = SystemColors.ControlLightLight;
+            label1.Location = new Point(281, 41);
             label1.Name = "label1";
-            label1.Size = new Size(93, 25);
+            label1.Size = new Size(75, 18);
             label1.TabIndex = 16;
-            label1.Text = "Compañía";
+            label1.Text = "COMPAÑÍA";
             // 
             // textCompania1
             // 
-            textCompania1.Location = new Point(282, 103);
+            textCompania1.Location = new Point(254, 74);
+            textCompania1.Margin = new Padding(3, 2, 3, 2);
             textCompania1.Name = "textCompania1";
-            textCompania1.Size = new Size(137, 31);
+            textCompania1.Size = new Size(124, 28);
             textCompania1.TabIndex = 17;
             // 
             // textCompania2
             // 
-            textCompania2.Location = new Point(282, 161);
+            textCompania2.Location = new Point(254, 116);
+            textCompania2.Margin = new Padding(3, 2, 3, 2);
             textCompania2.Name = "textCompania2";
-            textCompania2.Size = new Size(137, 31);
+            textCompania2.Size = new Size(124, 28);
             textCompania2.TabIndex = 18;
             // 
             // FormPlanesVuelo
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(9F, 18F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(857, 334);
+            BackColor = SystemColors.ActiveCaptionText;
+            ClientSize = new Size(875, 297);
             Controls.Add(textCompania2);
             Controls.Add(textCompania1);
             Controls.Add(label1);
@@ -237,6 +261,8 @@
             Controls.Add(label3);
             Controls.Add(Vuelo2);
             Controls.Add(Vuelo1);
+            Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "FormPlanesVuelo";
             Text = "FormPlanesVuelo";
             Load += FormPlanesVuelo_Load;

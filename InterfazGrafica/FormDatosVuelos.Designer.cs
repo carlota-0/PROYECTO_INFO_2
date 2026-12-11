@@ -40,11 +40,12 @@
             dgvVuelos.AllowUserToAddRows = false;
             dgvVuelos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvVuelos.Columns.AddRange(new DataGridViewColumn[] { IDColumn, VelocidadColumn, PosiciónColumn });
-            dgvVuelos.Location = new Point(49, 44);
+            dgvVuelos.Location = new Point(72, 55);
+            dgvVuelos.Margin = new Padding(3, 2, 3, 2);
             dgvVuelos.Name = "dgvVuelos";
             dgvVuelos.ReadOnly = true;
             dgvVuelos.RowHeadersWidth = 62;
-            dgvVuelos.Size = new Size(513, 266);
+            dgvVuelos.Size = new Size(462, 192);
             dgvVuelos.TabIndex = 0;
             dgvVuelos.CellClick += dgvVuelos_CellClick;
             // 
@@ -74,10 +75,13 @@
             // 
             // FormDatosVuelos
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(9F, 18F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(703, 450);
+            BackColor = SystemColors.ActiveCaptionText;
+            ClientSize = new Size(633, 324);
             Controls.Add(dgvVuelos);
+            Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "FormDatosVuelos";
             Text = "FormDatosVuelos";
             Load += FormDatosVuelos_Load;

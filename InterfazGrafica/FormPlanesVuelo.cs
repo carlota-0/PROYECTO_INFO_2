@@ -50,7 +50,7 @@ namespace InterfazGrafica
 
             //VUELO 1
 
-            string id1 = textID1.Text.Trim(); 
+            string id1 = textID1.Text.Trim();
             if (id1 == "")
             {
                 MessageBox.Show("Vuelo 1: ID vacía, escribe un identificador");
@@ -76,19 +76,19 @@ namespace InterfazGrafica
                 x1 = Convert.ToDouble(ini1[0]);
                 y1 = Convert.ToDouble(ini1[1]);
             }
-            catch 
+            catch
             {
                 MessageBox.Show("Vuelo 1: Posición inicial incorrecta, escribe x,y");
                 return;
             }
-              
+
             string[] fin1 = Fin1.Text.Split(",");
             if (fin1.Length != 2)
             {
                 MessageBox.Show("Vuelo 1: Posición final incorrecta, escribe x,y");
                 return;
             }
-            
+
             try
             {
                 xf1 = Convert.ToDouble(fin1[0]);
@@ -114,7 +114,7 @@ namespace InterfazGrafica
             {
                 MessageBox.Show("Vuelo 1: Velocidad incorrecta, escribe un número mayor que 0");
                 return;
-    
+
             }
 
             if (x1 == xf1 && y1 == yf1)
@@ -215,6 +215,11 @@ namespace InterfazGrafica
         }
         private void FormPlanesVuelo_Load(object sender, EventArgs e)
         {
+        }
+
+        private void Ini1_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -8,61 +8,58 @@ namespace InterfazGrafica
     {
         private GestionUsuarios gestion = new GestionUsuarios();
 
-        //Inicializa los componentes del formulario de acceso
+        // Inicializa los componentes del formulario de acceso
         public FormLogin()
         {
             InitializeComponent();
         }
 
-        //Comprueba al cargar el formulario que la base de datos de usuarios existe y es accesible
+        // Comprueba al cargar el formulario que la base de datos de usuarios existe y es accesible
         private void FormLogin_Load(object sender, EventArgs e)
         {
-
             try
             {
-                if (!gestion.Iniciar())
+                if (!this.gestion.Iniciar())
                 {
-                    MessageBox.Show("Error: No se encuentra el fichero de la base de datos (usuarios.db).");
+                    new FormAviso("Error de base de datos", "No se encuentra el fichero de la base de datos (usuarios.db).").ShowDialog();
                     Application.Exit();
                     return;
                 }
-                gestion.Cerrar();
-
+                this.gestion.Cerrar();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al abrir la base de datos: " + ex.Message);
+                new FormAviso("Error de base de datos", "Error al abrir la base de datos: " + ex.Message).ShowDialog();
                 Application.Exit();
-            } 
-
+            }
         }
 
-        //Valida si son correctas los datos introducidos y abre el menú principal 
+        // Valida si son correctos los datos introducidos y abre el menú principal
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            string user = txtUsuario.Text.Trim();
-            string pass = txtPassword.Text.Trim();
+            string user = this.txtUsuario.Text.Trim();
+            string pass = this.txtPassword.Text.Trim();
 
             if (user == "" || pass == "")
             {
-                MessageBox.Show("Por favor, rellena todos los campos.");
+                new FormAviso("Campos vacíos", "Por favor, rellena todos los campos.").ShowDialog();
                 return;
             }
 
             try
             {
-                if (!gestion.Iniciar())
+                if (!this.gestion.Iniciar())
                 {
-                    MessageBox.Show("Error: No se encuentra el fichero de la base de datos (usuarios.db).");
+                    new FormAviso("Error de base de datos", "No se encuentra el fichero de la base de datos (usuarios.db).").ShowDialog();
                     return;
                 }
 
-                bool correcto = gestion.ComprobarLogin(user, pass);
-                gestion.Cerrar();
+                bool correcto = this.gestion.ComprobarLogin(user, pass);
+                this.gestion.Cerrar();
 
                 if (correcto)
                 {
-                    MessageBox.Show("¡Bienvenid@ " + user + "!");
+                    new FormAviso("Acceso correcto", "¡Bienvenid@ " + user + "!").ShowDialog();
                     Form1 menuPrincipal = new Form1();
                     this.Hide();
                     menuPrincipal.ShowDialog();
@@ -70,57 +67,56 @@ namespace InterfazGrafica
                 }
                 else
                 {
-                    MessageBox.Show("Usuario o contraseña incorrectos.");
+                    new FormAviso("Acceso denegado", "Usuario o contraseña incorrectos.").ShowDialog();
                 }
             }
             catch (Exception ex)
             {
-                gestion.Cerrar();
-                MessageBox.Show("Error al acceder a la base de datos: " + ex.Message);
+                this.gestion.Cerrar();
+                new FormAviso("Error de base de datos", "Error al acceder a la base de datos: " + ex.Message).ShowDialog();
             }
-
         }
 
-        //Registra un nuevo usuario en la base de datos comprobando que no esté duplicado
+        // Registra un nuevo usuario en la base de datos comprobando que no esté duplicado
         private void btnRegistro_Click(object sender, EventArgs e)
         {
-            string user = txtUsuario.Text.Trim();
-            string pass = txtPassword.Text.Trim();
+            string user = this.txtUsuario.Text.Trim();
+            string pass = this.txtPassword.Text.Trim();
 
             if (user == "" || pass == "")
             {
-                MessageBox.Show("Por favor, rellena todos los campos para registrarte.");
+                new FormAviso("Campos vacíos", "Por favor, rellena todos los campos para registrarte.").ShowDialog();
                 return;
             }
 
             try
             {
-                if (!gestion.Iniciar())
+                if (!this.gestion.Iniciar())
                 {
-                    MessageBox.Show("Error: No se encuentra el fichero de la base de datos (usuarios.db).");
+                    new FormAviso("Error de base de datos", "No se encuentra el fichero de la base de datos (usuarios.db).").ShowDialog();
                     return;
                 }
 
-                int resultado = gestion.RegistrarUsuario(user, pass);
-                gestion.Cerrar();
+                int resultado = this.gestion.RegistrarUsuario(user, pass);
+                this.gestion.Cerrar();
 
                 if (resultado == 0)
                 {
-                    MessageBox.Show("Usuario registrado correctamente. Ahora puedes iniciar sesión.");
+                    new FormAviso("Registro completado", "Usuario registrado correctamente. Ahora puedes iniciar sesión.").ShowDialog();
                 }
                 else if (resultado == -1)
                 {
-                    MessageBox.Show("Error: Ese nombre de usuario ya existe. Elige otro.");
+                    new FormAviso("Usuario duplicado", "Ese nombre de usuario ya existe. Elige otro.").ShowDialog();
                 }
                 else
                 {
-                    MessageBox.Show("Error desconocido al registrar.");
+                    new FormAviso("Error de registro", "Error desconocido al registrar.").ShowDialog();
                 }
             }
             catch (Exception ex)
             {
-                gestion.Cerrar();
-                MessageBox.Show("Error al registrar en la base de datos: " + ex.Message);
+                this.gestion.Cerrar();
+                new FormAviso("Error de base de datos", "Error al registrar en la base de datos: " + ex.Message).ShowDialog();
             }
         }
     }

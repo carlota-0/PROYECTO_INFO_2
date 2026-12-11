@@ -64,20 +64,24 @@ namespace InterfazGrafica
             // 
             // btnMover
             // 
+            btnMover.BackColor = SystemColors.ControlLightLight;
             btnMover.Location = new Point(453, 684);
             btnMover.Name = "btnMover";
             btnMover.Size = new Size(171, 46);
             btnMover.TabIndex = 0;
             btnMover.Text = "Avanzar Ciclo";
+            btnMover.UseVisualStyleBackColor = false;
             btnMover.Click += btnMover_Click;
             // 
             // btnReiniciar
             // 
+            btnReiniciar.BackColor = SystemColors.ControlLightLight;
             btnReiniciar.Location = new Point(858, 683);
             btnReiniciar.Name = "btnReiniciar";
             btnReiniciar.Size = new Size(171, 46);
             btnReiniciar.TabIndex = 0;
             btnReiniciar.Text = "Reiniciar";
+            btnReiniciar.UseVisualStyleBackColor = false;
             btnReiniciar.Click += btnReiniciar_Click;
             // 
             // btnAuto
@@ -122,7 +126,7 @@ namespace InterfazGrafica
             // 
             btnAplicarVel.Location = new Point(1049, 20);
             btnAplicarVel.Name = "btnAplicarVel";
-            btnAplicarVel.Size = new Size(278, 123);
+            btnAplicarVel.Size = new Size(239, 123);
             btnAplicarVel.TabIndex = 4;
             btnAplicarVel.Text = "Cambiar velocidades y reiniciar";
             btnAplicarVel.UseVisualStyleBackColor = true;
@@ -132,7 +136,7 @@ namespace InterfazGrafica
             // 
             btnPredecir.Location = new Point(1049, 172);
             btnPredecir.Name = "btnPredecir";
-            btnPredecir.Size = new Size(278, 123);
+            btnPredecir.Size = new Size(239, 123);
             btnPredecir.TabIndex = 5;
             btnPredecir.Text = "Predecir Conflicto";
             btnPredecir.UseVisualStyleBackColor = true;
@@ -152,7 +156,7 @@ namespace InterfazGrafica
             // 
             btnGuardar.Location = new Point(1051, 325);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(278, 125);
+            btnGuardar.Size = new Size(237, 125);
             btnGuardar.TabIndex = 7;
             btnGuardar.Text = "Guardar Simulación Actual ";
             btnGuardar.UseVisualStyleBackColor = true;
@@ -162,7 +166,7 @@ namespace InterfazGrafica
             // 
             btnListaVuelos.Location = new Point(1049, 475);
             btnListaVuelos.Name = "btnListaVuelos";
-            btnListaVuelos.Size = new Size(280, 125);
+            btnListaVuelos.Size = new Size(239, 125);
             btnListaVuelos.TabIndex = 8;
             btnListaVuelos.Text = "Lista de Vuelos";
             btnListaVuelos.UseVisualStyleBackColor = true;
@@ -176,7 +180,8 @@ namespace InterfazGrafica
             groupBox1.Controls.Add(rbWaypoint);
             groupBox1.Controls.Add(rbGrados);
             groupBox1.Controls.Add(cmbAvionRumbo);
-            groupBox1.Location = new Point(1343, 20);
+            groupBox1.ForeColor = SystemColors.ControlLightLight;
+            groupBox1.Location = new Point(1325, 20);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(300, 357);
             groupBox1.TabIndex = 9;
@@ -189,19 +194,20 @@ namespace InterfazGrafica
             cmbWaypoint.FormattingEnabled = true;
             cmbWaypoint.Location = new Point(166, 178);
             cmbWaypoint.Name = "cmbWaypoint";
-            cmbWaypoint.Size = new Size(128, 40);
+            cmbWaypoint.Size = new Size(128, 26);
             cmbWaypoint.TabIndex = 5;
             // 
             // txtGrados
             // 
             txtGrados.Location = new Point(166, 128);
             txtGrados.Name = "txtGrados";
-            txtGrados.Size = new Size(128, 39);
+            txtGrados.Size = new Size(128, 28);
             txtGrados.TabIndex = 4;
             // 
             // btnAplicarRumbo
             // 
-            btnAplicarRumbo.Location = new Point(58, 241);
+            btnAplicarRumbo.ForeColor = SystemColors.ActiveCaptionText;
+            btnAplicarRumbo.Location = new Point(55, 258);
             btnAplicarRumbo.Name = "btnAplicarRumbo";
             btnAplicarRumbo.Size = new Size(197, 60);
             btnAplicarRumbo.TabIndex = 3;
@@ -214,7 +220,7 @@ namespace InterfazGrafica
             rbWaypoint.AutoSize = true;
             rbWaypoint.Location = new Point(6, 182);
             rbWaypoint.Name = "rbWaypoint";
-            rbWaypoint.Size = new Size(149, 36);
+            rbWaypoint.Size = new Size(114, 22);
             rbWaypoint.TabIndex = 2;
             rbWaypoint.TabStop = true;
             rbWaypoint.Text = "WayPoint:";
@@ -225,7 +231,7 @@ namespace InterfazGrafica
             rbGrados.AutoSize = true;
             rbGrados.Location = new Point(6, 128);
             rbGrados.Name = "rbGrados";
-            rbGrados.Size = new Size(124, 36);
+            rbGrados.Size = new Size(96, 22);
             rbGrados.TabIndex = 1;
             rbGrados.TabStop = true;
             rbGrados.Text = "Grados:";
@@ -237,11 +243,12 @@ namespace InterfazGrafica
             cmbAvionRumbo.FormattingEnabled = true;
             cmbAvionRumbo.Location = new Point(6, 46);
             cmbAvionRumbo.Name = "cmbAvionRumbo";
-            cmbAvionRumbo.Size = new Size(182, 40);
+            cmbAvionRumbo.Size = new Size(182, 26);
             cmbAvionRumbo.TabIndex = 0;
             // 
             // FormSimulacion
             // 
+            BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(1655, 828);
             Controls.Add(groupBox1);
             Controls.Add(btnListaVuelos);
@@ -255,6 +262,7 @@ namespace InterfazGrafica
             Controls.Add(btnReiniciar);
             Controls.Add(btnMover);
             Controls.Add(panelEspacioAereo);
+            Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Name = "FormSimulacion";
             Text = "Simulación del Espacio Aéreo";
             FormClosing += FormSimulacion_FormClosing;

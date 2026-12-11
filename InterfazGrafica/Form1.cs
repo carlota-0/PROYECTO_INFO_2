@@ -16,6 +16,43 @@ namespace InterfazGrafica
             InitializeComponent();
         }
 
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            FormLoading splash = new FormLoading();
+            splash.ShowDialog();
+
+            ActualizarDashboard();
+        }
+        // Actualiza los textos de las tres tarjetas informativas de la pantalla principal
+        private void ActualizarDashboard()
+        {
+            this.lblValorVuelos.Text = this.listaVuelos.GetCount().ToString();
+
+            if (this.distanciaSeguridad > 0)
+            {
+                this.lblValorDistancia.Text = this.distanciaSeguridad.ToString("F1") + " u";
+            }
+            else
+            {
+                this.lblValorDistancia.Text = "Sin definir";
+            }
+
+            if (this.tiempoCiclo > 0)
+            {
+                this.lblValorCiclo.Text = this.tiempoCiclo.ToString("F1") + " s";
+            }
+            else
+            {
+                this.lblValorCiclo.Text = "Sin definir";
+            }
+        }
+
+        private void menuCompanias_Click(object sender, EventArgs e)
+        {
+            FormCompanias f = new FormCompanias();
+            f.ShowDialog();
+        }
+
         //Abre el formulario para introducir dos planes de vuelo manualmente y los añade a la lista
         private void menuPlanesVuelo_Click(object sender, EventArgs e)
         {
@@ -38,7 +75,11 @@ namespace InterfazGrafica
                 {
                     listaVuelos.AddFlightPlan(p2);
                 }
-                MessageBox.Show("Planes de vuelo guardados correctamente");
+
+                ActualizarDashboard();
+                new FormAviso("Planes de vuelo", "Planes de vuelo guardados correctamente.").ShowDialog();
+
+
             }
 
         }
@@ -54,19 +95,20 @@ namespace InterfazGrafica
                 try
                 {
                     listaVuelos.CargarDesdeArchivo(ofd.FileName);
-                    MessageBox.Show("¡Vuelos cargados correctamente!");
+                    ActualizarDashboard();
+                    new FormAviso("Carga de vuelos", "¡Vuelos cargados correctamente!").ShowDialog();
                 }
                 catch (FormatException ex)
                 {
-                    MessageBox.Show("Error de formato en el fichero: " + ex.Message);
+                    new FormAviso("Error de formato", "Error de formato en el fichero: " + ex.Message).ShowDialog();
                 }
                 catch (FileNotFoundException)
                 {
-                    MessageBox.Show("Error: No se ha encontrado el fichero.");
+                    new FormAviso("Fichero no encontrado", "Error: No se ha encontrado el fichero.").ShowDialog();
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error al cargar el fichero: " + ex.Message);
+                    new FormAviso("Error de carga", "Error al cargar el fichero: " + ex.Message).ShowDialog();
                 }
             }
         }
@@ -80,73 +122,53 @@ namespace InterfazGrafica
             {
                 this.distanciaSeguridad = p.GetDistanciaSeguridad();
                 this.tiempoCiclo = p.GetTiempoCiclo();
-                MessageBox.Show("Parámetros guardados correctamente:\nDistancia de seguridad: " + distanciaSeguridad + "\nTiempo de ciclo: " + tiempoCiclo);
+                ActualizarDashboard();
+                new FormAviso("Parámetros", "Parámetros guardados correctamente:\nDistancia de seguridad: " + this.distanciaSeguridad + "\nTiempo de ciclo: " + this.tiempoCiclo).ShowDialog();
             }
         }
 
         //Comprueba que haya vuelos cargados y abre el formulario de simulación
         private void menuSimulacion_Click(object sender, EventArgs e)
         {
-            if (listaVuelos.GetFlightPlan(0) == null)
+            if (this.listaVuelos.GetFlightPlan(0) == null)
             {
-                MessageBox.Show(" Porfavor, introduce o carga primero los planes de vuelo");
+                new FormAviso("Faltan vuelos", "Por favor, introduce o carga primero los planes de vuelo.").ShowDialog();
                 return;
             }
-            if (distanciaSeguridad <= 0 || tiempoCiclo <= 0)
+            if (this.distanciaSeguridad <= 0 || this.tiempoCiclo <= 0)
             {
-                MessageBox.Show("Por favor, introduce primero los parámetros de la simulación.");
+                new FormAviso("Faltan parámetros", "Por favor, introduce primero los parámetros de la simulación.").ShowDialog();
                 return;
             }
             FormSimulacion formSim = new FormSimulacion(listaVuelos, this.distanciaSeguridad, this.tiempoCiclo);
             formSim.EspacioAereoInicial = espacioAereoSeleccionado;
             formSim.ShowDialog();
+            ActualizarDashboard();
         }
 
         private void menuOpciones_Click(object sender, EventArgs e)
         {
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-        }
-
-        private void menuCompanias_Click(object sender, EventArgs e)
-        {
-            FormCompanias f = new FormCompanias();
-            f.ShowDialog();
-        }
 
         private void espacioToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            espacioAereoSeleccionado = 0;
-            MessageBox.Show(
-    "Espacio aéreo seleccionado correctamente.",
-    "Espacio aéreo",
-    MessageBoxButtons.OK,
-    MessageBoxIcon.Information
-);
+            this.espacioAereoSeleccionado = 0;
+            new FormAviso("Espacio aéreo", "Espacio aéreo seleccionado correctamente.").ShowDialog();
         }
 
         private void espacio2ToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            espacioAereoSeleccionado = 1;
-            MessageBox.Show(
-    "Espacio aéreo seleccionado correctamente.",
-    "Espacio aéreo",
-    MessageBoxButtons.OK,
-    MessageBoxIcon.Information
-);
+            this.espacioAereoSeleccionado = 1;
+            new FormAviso("Espacio aéreo", "Espacio aéreo seleccionado correctamente.").ShowDialog();
         }
 
         private void espacio3ToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            espacioAereoSeleccionado = 2;
-            MessageBox.Show(
-    "Espacio aéreo seleccionado correctamente.",
-    "Espacio aéreo",
-    MessageBoxButtons.OK,
-    MessageBoxIcon.Information
-);
+            this.espacioAereoSeleccionado = 2;
+            new FormAviso("Espacio aéreo", "Espacio aéreo seleccionado correctamente.").ShowDialog();
+            
+
         }
 
         

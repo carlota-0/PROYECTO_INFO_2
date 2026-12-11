@@ -42,10 +42,10 @@
             // lblInfo
             // 
             lblInfo.BackColor = SystemColors.ControlLightLight;
-            lblInfo.Location = new Point(153, 33);
+            lblInfo.Location = new Point(138, 24);
             lblInfo.Margin = new Padding(2, 0, 2, 0);
             lblInfo.Name = "lblInfo";
-            lblInfo.Size = new Size(684, 82);
+            lblInfo.Size = new Size(616, 46);
             lblInfo.TabIndex = 0;
             // 
             // dgvPropuestas
@@ -54,12 +54,12 @@
             dgvPropuestas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPropuestas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvPropuestas.Columns.AddRange(new DataGridViewColumn[] { Aplicar, Vuelo, Vel1, Vel2 });
-            dgvPropuestas.Location = new Point(69, 138);
-            dgvPropuestas.Margin = new Padding(2, 2, 2, 2);
+            dgvPropuestas.Location = new Point(62, 99);
+            dgvPropuestas.Margin = new Padding(2, 1, 2, 1);
             dgvPropuestas.Name = "dgvPropuestas";
             dgvPropuestas.RowHeadersVisible = false;
             dgvPropuestas.RowHeadersWidth = 82;
-            dgvPropuestas.Size = new Size(874, 285);
+            dgvPropuestas.Size = new Size(794, 205);
             dgvPropuestas.TabIndex = 1;
             // 
             // Aplicar
@@ -88,10 +88,10 @@
             // 
             // btnAplicar
             // 
-            btnAplicar.Location = new Point(320, 453);
-            btnAplicar.Margin = new Padding(2, 2, 2, 2);
+            btnAplicar.Location = new Point(267, 335);
+            btnAplicar.Margin = new Padding(2, 1, 2, 1);
             btnAplicar.Name = "btnAplicar";
-            btnAplicar.Size = new Size(154, 46);
+            btnAplicar.Size = new Size(139, 33);
             btnAplicar.TabIndex = 2;
             btnAplicar.Text = "Aplicar";
             btnAplicar.UseVisualStyleBackColor = true;
@@ -99,10 +99,10 @@
             // 
             // btnSinCambios
             // 
-            btnSinCambios.Location = new Point(520, 453);
-            btnSinCambios.Margin = new Padding(2, 2, 2, 2);
+            btnSinCambios.Location = new Point(464, 335);
+            btnSinCambios.Margin = new Padding(2, 1, 2, 1);
             btnSinCambios.Name = "btnSinCambios";
-            btnSinCambios.Size = new Size(154, 46);
+            btnSinCambios.Size = new Size(139, 33);
             btnSinCambios.TabIndex = 3;
             btnSinCambios.Text = "Sin cambios";
             btnSinCambios.UseVisualStyleBackColor = true;
@@ -110,17 +110,19 @@
             // 
             // FormProponerVelocidades
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(9F, 18F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1015, 566);
+            BackColor = SystemColors.ActiveCaptionText;
+            ClientSize = new Size(914, 408);
             Controls.Add(btnSinCambios);
             Controls.Add(btnAplicar);
             Controls.Add(dgvPropuestas);
             Controls.Add(lblInfo);
-            Margin = new Padding(2, 2, 2, 2);
+            Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            ForeColor = SystemColors.ActiveCaptionText;
+            Margin = new Padding(2, 1, 2, 1);
             Name = "FormProponerVelocidades";
             Text = "FormProponerVelocidades";
-            //Load += FormProponerVelocidades_Load;
             ((System.ComponentModel.ISupportInitialize)dgvPropuestas).EndInit();
             ResumeLayout(false);
         }
