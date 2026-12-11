@@ -16,6 +16,9 @@ namespace InterfazGrafica
 
         public int EspacioAereoInicial = 0;
         private List<PictureBox> dibujosAviones = new List<PictureBox>();
+        private List<Position> cruces = new List<Position>();
+        private List<string> textosCruces = new List<string>();
+        private bool mostrandoCruces = false;
 
         //inicializa el formulario de simulación con la lista de vuelos, distancia de seguridad y tiempo de ciclo
         public FormSimulacion(FlightPlanList listaVuelos, double distancia, double tiempoCiclo)
@@ -26,6 +29,7 @@ namespace InterfazGrafica
 
 
             InitializeComponent();
+            panelEspacioAereo.MouseClick += new MouseEventHandler(this.panelEspacioAereo_MouseClick);
             ConfigurarAviones();
 
         }
@@ -253,6 +257,16 @@ namespace InterfazGrafica
         //y las velocidades que se proponen para evitarlo (sin aplicarlas)
         private void btnPredecir_Click(object sender, EventArgs e)
         {
+            // si ya hay cruces dibujadas, esta pulsación las quita y termina
+            if (mostrandoCruces)
+            {
+                mostrandoCruces = false;
+                cruces.Clear();
+                textosCruces.Clear();
+                panelEspacioAereo.Invalidate();
+                return;
+            }
+
             List<string> conflictos = listaVuelos.DetectarConflictos(distanciaSeg);
 
             // Si no hay conflictos, no hay nada que proponer
@@ -261,6 +275,11 @@ namespace InterfazGrafica
                 MessageBox.Show("No se producirá ningún conflicto.", "Predicción");
                 return;
             }
+
+            // NUEVO: guardamos los puntos de conflicto y activamos las cruces
+            cruces = listaVuelos.PuntosConflicto(distanciaSeg, out textosCruces);
+            mostrandoCruces = true;
+            panelEspacioAereo.Refresh();   // repinta ya, para que se vean antes de que salga el MessageBox
 
             string mensaje = "Se produce conflicto entre:\n";
             for (int i = 0; i < conflictos.Count; i++)
@@ -300,6 +319,9 @@ namespace InterfazGrafica
 
         private void btnAplicarVel_Click(object sender, EventArgs e)
         {
+            cruces.Clear();
+            textosCruces.Clear();
+            mostrandoCruces = false;
             PararAutomatica();
 
             FormVelocidades f = new FormVelocidades(listaVuelos);
@@ -545,9 +567,51 @@ namespace InterfazGrafica
 
                     graphics.DrawString(plan.GetId(), fontID, brushID, pb.Location.X + 22, pb.Location.Y - 5);
                 }
+            }   
+            // NUEVO: cruces rojas en los puntos de conflicto predichos
+            if (mostrandoCruces)
+            {
+                using (Pen penCruz = new Pen(Color.Red, 3))
+                {
+                    int tam = 8; // medio tamaño de la cruz en píxeles
+                    for (int k = 0; k < cruces.Count; k++)
+                    {
+                        int cx = (int)Math.Round(cruces[k].GetX()) + centro;
+                        int cy = (int)Math.Round(cruces[k].GetY()) + centro;
+
+                        graphics.DrawLine(penCruz, cx - tam, cy - tam, cx + tam, cy + tam);
+                        graphics.DrawLine(penCruz, cx - tam, cy + tam, cx + tam, cy - tam);
+                    }
+                }
             }
         }
+        
 
+        // Si se hace clic sobre una cruz de conflicto, muestra entre qué vuelos es el conflicto
+        private void panelEspacioAereo_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (!mostrandoCruces)
+            {
+                return;
+            }
+
+            int centro = 10;        // mismo desplazamiento que usa el Paint
+            double tolerancia = 12; // radio en píxeles alrededor de la cruz donde se acepta el clic
+
+            for (int k = 0; k < cruces.Count; k++)
+            {
+                double cx = cruces[k].GetX() + centro;
+                double cy = cruces[k].GetY() + centro;
+                double distancia = Math.Sqrt((e.X - cx) * (e.X - cx) + (e.Y - cy) * (e.Y - cy));
+
+                if (distancia <= tolerancia)
+                {
+                    MessageBox.Show("En este punto hay conflicto entre los vuelos " + textosCruces[k] + ".",
+                                    "Conflicto", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+        }
 
         // Busca en la base de datos los datos de contacto de una compañía; devuelve null si no está registrada
         private Compania BuscarCompania(string nombre)

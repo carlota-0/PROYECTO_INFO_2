@@ -185,6 +185,28 @@ namespace FlightLib
             return conflictos;
         }
 
+        // Devuelve el punto de conflicto de cada pareja de vuelos que tendrá conflicto.
+        // En 'parejas' devuelve, en el mismo orden, el texto "ID1 y ID2" de cada pareja.
+        public List<Position> PuntosConflicto(double distanciaSeguridad, out List<string> parejas)
+        {
+            List<Position> puntos = new List<Position>();
+            parejas = new List<string>();
+
+            for (int i = 0; i < lista.Count; i++)
+            {
+                for (int j = i + 1; j < lista.Count; j++)
+                {
+                    Position p = lista[i].PuntoConflicto(lista[j], distanciaSeguridad);
+                    if (p != null)
+                    {
+                        puntos.Add(p);
+                        parejas.Add(lista[i].GetId() + " y " + lista[j].GetId());
+                    }
+                }
+            }
+
+            return puntos;
+        }
         // Comprueba si el vuelo situado en la posición indicada entra en conflicto futuro con algún otro vuelo de la lista.
         // Se compara con todos los demás vuelos (k distinto de indice) y se para en cuanto se encuentra uno.
         // Parámetros: indice (posición del vuelo en la lista), distanciaSeguridad. Devuelve: true si hay conflicto.

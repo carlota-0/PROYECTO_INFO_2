@@ -305,6 +305,72 @@ namespace FlightLib
             return distanciaMinimaAlCuadrado < (separacionRequerida * separacionRequerida);
         }
 
+
+        // Devuelve el punto donde se producirá el conflicto entre este vuelo y el vuelo b:
+        // el punto medio entre los dos aviones en el instante de máximo acercamiento.
+        // Devuelve null si no habrá conflicto.
+        public Position PuntoConflicto(FlightPlan b, double distanciaSeguridad)
+        {
+            // Velocidad de A (igual que en HabraConflicto)
+            double dxA = finalPosition.GetX() - currentPosition.GetX();
+            double dyA = finalPosition.GetY() - currentPosition.GetY();
+            double hipA = Math.Sqrt(dxA * dxA + dyA * dyA);
+            double vxA = 0;
+            double vyA = 0;
+            if (hipA > 0)
+            {
+                vxA = (dxA / hipA) * (velocidad / 60.0);
+                vyA = (dyA / hipA) * (velocidad / 60.0);
+            }
+
+            // Velocidad de B
+            double dxB = b.GetFinalPosition().GetX() - b.GetCurrentPosition().GetX();
+            double dyB = b.GetFinalPosition().GetY() - b.GetCurrentPosition().GetY();
+            double hipB = Math.Sqrt(dxB * dxB + dyB * dyB);
+            double vxB = 0;
+            double vyB = 0;
+            if (hipB > 0)
+            {
+                vxB = (dxB / hipB) * (b.GetVelocidad() / 60.0);
+                vyB = (dyB / hipB) * (b.GetVelocidad() / 60.0);
+            }
+
+            // Posición y velocidad relativas de A respecto a B
+            double dX0 = currentPosition.GetX() - b.GetCurrentPosition().GetX();
+            double dY0 = currentPosition.GetY() - b.GetCurrentPosition().GetY();
+            double dVx = vxA - vxB;
+            double dVy = vyA - vyB;
+            double denom = (dVx * dVx) + (dVy * dVy);
+
+            // Instante de máximo acercamiento (si ya pasó, o no se acercan, nos quedamos con "ahora", t = 0)
+            double t = 0;
+            if (denom > 0)
+            {
+                t = -(dX0 * dVx + dY0 * dVy) / denom;
+                if (t < 0)
+                {
+                    t = 0;
+                }
+            }
+
+            // Posición de cada avión en ese instante
+            double ax = currentPosition.GetX() + vxA * t;
+            double ay = currentPosition.GetY() + vyA * t;
+            double bx = b.GetCurrentPosition().GetX() + vxB * t;
+            double by = b.GetCurrentPosition().GetY() + vyB * t;
+
+            // Si en ese instante están a menos de 2 * distanciaSeguridad, hay conflicto
+            double distancia = Math.Sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
+            if (distancia >= distanciaSeguridad * 2)
+            {
+                return null;
+            }
+
+            // La cruz se pone en el punto medio entre los dos aviones
+            return new Position((ax + bx) / 2, (ay + by) / 2);
+        }
+
+
         //RESOLUCIÓN DE CONFLICTOS
         //------------------------
 

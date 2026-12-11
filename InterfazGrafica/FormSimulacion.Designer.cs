@@ -47,8 +47,8 @@ namespace InterfazGrafica
             cmbWaypoint = new ComboBox();
             txtGrados = new TextBox();
             btnAplicarRumbo = new Button();
-            this.rbWaypoint = new RadioButton();
-            this.rbGrados = new RadioButton();
+            rbWaypoint = new RadioButton();
+            rbGrados = new RadioButton();
             cmbAvionRumbo = new ComboBox();
             groupBox1.SuspendLayout();
             SuspendLayout();
@@ -173,12 +173,12 @@ namespace InterfazGrafica
             groupBox1.Controls.Add(cmbWaypoint);
             groupBox1.Controls.Add(txtGrados);
             groupBox1.Controls.Add(btnAplicarRumbo);
-            groupBox1.Controls.Add(this.rbWaypoint);
-            groupBox1.Controls.Add(this.rbGrados);
+            groupBox1.Controls.Add(rbWaypoint);
+            groupBox1.Controls.Add(rbGrados);
             groupBox1.Controls.Add(cmbAvionRumbo);
             groupBox1.Location = new Point(1343, 20);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(300, 309);
+            groupBox1.Size = new Size(300, 357);
             groupBox1.TabIndex = 9;
             groupBox1.TabStop = false;
             groupBox1.Text = "Rumbo en Pausa";
@@ -189,21 +189,21 @@ namespace InterfazGrafica
             cmbWaypoint.FormattingEnabled = true;
             cmbWaypoint.Location = new Point(166, 178);
             cmbWaypoint.Name = "cmbWaypoint";
-            cmbWaypoint.Size = new Size(128, 33);
+            cmbWaypoint.Size = new Size(128, 40);
             cmbWaypoint.TabIndex = 5;
             // 
             // txtGrados
             // 
             txtGrados.Location = new Point(166, 128);
             txtGrados.Name = "txtGrados";
-            txtGrados.Size = new Size(128, 31);
+            txtGrados.Size = new Size(128, 39);
             txtGrados.TabIndex = 4;
             // 
             // btnAplicarRumbo
             // 
             btnAplicarRumbo.Location = new Point(58, 241);
             btnAplicarRumbo.Name = "btnAplicarRumbo";
-            btnAplicarRumbo.Size = new Size(197, 34);
+            btnAplicarRumbo.Size = new Size(197, 60);
             btnAplicarRumbo.TabIndex = 3;
             btnAplicarRumbo.Text = "Aplicar Rumbo";
             btnAplicarRumbo.UseVisualStyleBackColor = true;
@@ -211,33 +211,33 @@ namespace InterfazGrafica
             // 
             // rbWaypoint
             // 
-            this.rbWaypoint.AutoSize = true;
-            this.rbWaypoint.Location = new Point(6, 182);
-            this.rbWaypoint.Name = "rbWaypoint";
-            this.rbWaypoint.Size = new Size(115, 29);
-            this.rbWaypoint.TabIndex = 2;
-            this.rbWaypoint.TabStop = true;
-            this.rbWaypoint.Text = "WayPoint:";
-            this.rbWaypoint.UseVisualStyleBackColor = true;
+            rbWaypoint.AutoSize = true;
+            rbWaypoint.Location = new Point(6, 182);
+            rbWaypoint.Name = "rbWaypoint";
+            rbWaypoint.Size = new Size(149, 36);
+            rbWaypoint.TabIndex = 2;
+            rbWaypoint.TabStop = true;
+            rbWaypoint.Text = "WayPoint:";
+            rbWaypoint.UseVisualStyleBackColor = true;
             // 
             // rbGrados
             // 
-            this.rbGrados.AutoSize = true;
-            this.rbGrados.Location = new Point(6, 128);
-            this.rbGrados.Name = "rbGrados";
-            this.rbGrados.Size = new Size(98, 29);
-            this.rbGrados.TabIndex = 1;
-            this.rbGrados.TabStop = true;
-            this.rbGrados.Text = "Grados:";
-            this.rbGrados.UseVisualStyleBackColor = true;
-            this.rbGrados.CheckedChanged += this.radioButton1_CheckedChanged;
+            rbGrados.AutoSize = true;
+            rbGrados.Location = new Point(6, 128);
+            rbGrados.Name = "rbGrados";
+            rbGrados.Size = new Size(124, 36);
+            rbGrados.TabIndex = 1;
+            rbGrados.TabStop = true;
+            rbGrados.Text = "Grados:";
+            rbGrados.UseVisualStyleBackColor = true;
+            rbGrados.CheckedChanged += radioButton1_CheckedChanged;
             // 
             // cmbAvionRumbo
             // 
             cmbAvionRumbo.FormattingEnabled = true;
             cmbAvionRumbo.Location = new Point(6, 46);
             cmbAvionRumbo.Name = "cmbAvionRumbo";
-            cmbAvionRumbo.Size = new Size(182, 33);
+            cmbAvionRumbo.Size = new Size(182, 40);
             cmbAvionRumbo.TabIndex = 0;
             // 
             // FormSimulacion
