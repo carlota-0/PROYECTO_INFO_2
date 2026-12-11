@@ -55,7 +55,8 @@ namespace InterfazGrafica
             // 
             // panelEspacioAereo
             // 
-            panelEspacioAereo.BackColor = Color.LightGray;
+            panelEspacioAereo.BackColor = Color.Black;
+            panelEspacioAereo.BorderStyle = BorderStyle.Fixed3D;
             panelEspacioAereo.Location = new Point(20, 20);
             panelEspacioAereo.Name = "panelEspacioAereo";
             panelEspacioAereo.Size = new Size(1009, 580);
@@ -263,6 +264,7 @@ namespace InterfazGrafica
             Controls.Add(btnMover);
             Controls.Add(panelEspacioAereo);
             Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            FormBorderStyle = FormBorderStyle.Fixed3D;
             Name = "FormSimulacion";
             Text = "Simulación del Espacio Aéreo";
             FormClosing += FormSimulacion_FormClosing;
