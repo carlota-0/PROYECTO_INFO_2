@@ -167,10 +167,151 @@ namespace InterfazGrafica
         {
             this.espacioAereoSeleccionado = 2;
             new FormAviso("Espacio aéreo", "Espacio aéreo seleccionado correctamente.").ShowDialog();
-            
+
 
         }
 
-        
-    }
+
+        private void btnAuditoria_Click(object sender, EventArgs e)
+        {
+            int total = this.listaVuelos.GetCount();
+            if (total == 0)
+            {
+                new FormAviso("Faltan vuelos", "Por favor, introduce o carga primero los planes de vuelo.").ShowDialog();
+                return;
+            }
+
+            if (this.distanciaSeguridad <= 0 || this.tiempoCiclo <= 0)
+            {
+                new FormAviso("Faltan parámetros", "Por favor, introduce primero los parámetros de la simulación.").ShowDialog();
+                return;
+            }
+
+            double distTotalFlota = 0;
+            int conflictosIniciales = 0;
+
+            int i = 0;
+            while (i < total)
+            {
+                FlightPlan p1 = this.listaVuelos.GetFlightPlan(i);
+                double dx = p1.GetFinalPosition().GetX() - p1.GetCurrentPosition().GetX();
+                double dy = p1.GetFinalPosition().GetY() - p1.GetCurrentPosition().GetY();
+                distTotalFlota = distTotalFlota + Math.Sqrt(dx * dx + dy * dy);
+
+                int j = i + 1;
+                while (j < total)
+                {
+                    FlightPlan p2 = this.listaVuelos.GetFlightPlan(j);
+                    if (!p1.EstaDestino() && !p2.EstaDestino() && p1.Conflicto(p2, this.distanciaSeguridad))
+                    {
+                        conflictosIniciales++;
+                    }
+                    j++;
+                }
+                i++;
+            }
+
+            string estado = "ÓPTIMO: Separación inicial segura en toda la flota.";
+            if (conflictosIniciales > 0)
+            {
+                estado = "ALERTA: " + conflictosIniciales + " conflicto(s) inmediato(s) detectado(s).";
+            }
+
+            string informe = "Vuelos analizados: " + total + "\n" +
+                             "Distancia total de rutas: " + distTotalFlota.ToString("F1") + " u\n" +
+                             "Distancia mínima exigida: " + this.distanciaSeguridad.ToString("F1") + " u\n" +
+                             "Tiempo de ciclo fijado: " + this.tiempoCiclo.ToString("F1") + " s\n\n" +
+                             estado;
+
+            new FormAviso("Informe Pre-Vuelo", informe).ShowDialog();
+        }
+
+        private void btnAnalisis_Click(object sender, EventArgs e)
+        {
+            int total = this.listaVuelos.GetCount();
+            if (total == 0)
+            {
+                new FormAviso("Faltan vuelos", "Por favor, introduce o carga primero los planes de vuelo.").ShowDialog();
+                return;
+            }
+
+            int sectorNW = 0;
+            int sectorNE = 0;
+            int sectorSW = 0;
+            int sectorSE = 0;
+            int activos = 0;
+
+            double centroX = 250.0;
+            double centroY = 200.0;
+
+            int i = 0;
+            while (i < total)
+            {
+                FlightPlan p = this.listaVuelos.GetFlightPlan(i);
+                if (p != null && !p.EstaDestino())
+                {
+                    activos++;
+                    double x = p.GetCurrentPosition().GetX();
+                    double y = p.GetCurrentPosition().GetY();
+
+                    if (x < centroX && y < centroY)
+                    {
+                        sectorNW++;
+                    }
+                    else if (x >= centroX && y < centroY)
+                    {
+                        sectorNE++;
+                    }
+                    else if (x < centroX && y >= centroY)
+                    {
+                        sectorSW++;
+                    }
+                    else
+                    {
+                        sectorSE++;
+                    }
+                }
+                i++;
+            }
+
+            string sectorCritico = "Noroeste (NW)";
+            int maxVuelos = sectorNW;
+
+            if (sectorNE > maxVuelos)
+            {
+                maxVuelos = sectorNE;
+                sectorCritico = "Noreste (NE)";
+            }
+            if (sectorSW > maxVuelos)
+            {
+                maxVuelos = sectorSW;
+                sectorCritico = "Suroeste (SW)";
+            }
+            if (sectorSE > maxVuelos)
+            {
+                maxVuelos = sectorSE;
+                sectorCritico = "Sureste (SE)";
+            }
+
+            string estadoCarga = "Carga equilibrada en todos los sectores.";
+            if (maxVuelos >= 3)
+            {
+                estadoCarga = "AVISO: Alta congestión en " + sectorCritico + " (" + maxVuelos + " aeronaves).";
+            }
+
+            string informe = "Vuelos activos en radar: " + activos + "\n\n" +
+                             "• Sector NW (Noroeste): " + sectorNW + " vuelos\n" +
+                             "• Sector NE (Noreste): " + sectorNE + " vuelos\n" +
+                             "• Sector SW (Suroeste): " + sectorSW + " vuelos\n" +
+                             "• Sector SE (Sureste): " + sectorSE + " vuelos\n\n" +
+                             "Sector más saturado: " + sectorCritico + "\n" +
+                             estadoCarga;
+
+            new FormAviso("Análisis de Sectores ATC", informe).ShowDialog();
+        }
+
+        // Cierra la sesión actual del controlador y regresa a la ventana de inicio de sesión
+        private void btnCerrarSesion_Click(object sender, EventArgs e)
+        {
+        }
 }

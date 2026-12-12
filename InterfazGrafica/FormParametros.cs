@@ -31,7 +31,7 @@ namespace InterfazGrafica
         //Rellena los campos de parámetros con valores por defecto
         private void btnDefecto_Click(object sender, EventArgs e)
         {
-            distSeguridad.Text = "50";
+            distSeguridad.Text = "25";
             tiempoC.Text = "10";
         }
 
@@ -46,12 +46,12 @@ namespace InterfazGrafica
             }
             catch
             {
-                MessageBox.Show("Distancia de seguridad incorrecta, escribe un número");
+                new FormAviso("Aviso", "Distancia de seguridad incorrecta, escribe un número").ShowDialog();
                 return;
             }
             if (distancia <= 0)
             {
-                MessageBox.Show("Distancia de seguridad incorrecta, escribe un número mayor que 0");
+                new FormAviso("Aviso", "Distancia de seguridad incorrecta, escribe un número mayor que 0").ShowDialog();
                 return;
             }
 
@@ -61,12 +61,12 @@ namespace InterfazGrafica
             }
             catch
             {
-                MessageBox.Show("Tiempo de ciclo incorrecto, escribe un número");
+                new FormAviso("Aviso", "Tiempo de ciclo incorrecto, escribe un número").ShowDialog();
                 return;
             }
             if (tiempo <= 0)
             {
-                MessageBox.Show("Tiempo de ciclo incorrecto, escribe un número mayor que 0");
+                new FormAviso("Aviso", "Tiempo de ciclo incorrecto, escribe un número mayor que 0").ShowDialog();
                 return;
             }
 

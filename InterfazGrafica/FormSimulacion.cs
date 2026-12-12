@@ -110,7 +110,7 @@ namespace InterfazGrafica
             if (timerSimulador.Enabled && todosHanLlegado)
             {
                 PararAutomatica();
-                MessageBox.Show("Todos los vuelos han llegado a su destino. Simulación terminada.");
+                new FormAviso("Aviso", "Todos los vuelos han llegado a su destino. Simulación terminada.").ShowDialog();
             }
         }
 
@@ -244,7 +244,7 @@ namespace InterfazGrafica
             }
             else
             {
-                MessageBox.Show("No hay pasos anteriores para deshacer.");
+                new FormAviso("Aviso", "No hay pasos anteriores para deshacer.").ShowDialog();
             }
 
         }
@@ -272,7 +272,7 @@ namespace InterfazGrafica
             // Si no hay conflictos, no hay nada que proponer
             if (conflictos.Count == 0)
             {
-                MessageBox.Show("No se producirá ningún conflicto.", "Predicción");
+                new FormAviso("Aviso", "No se producirá ningún conflicto.").ShowDialog();
                 return;
             }
 
@@ -314,7 +314,7 @@ namespace InterfazGrafica
                 mensaje += "\nAviso: Aun con estas velocidades quedarían conflictos sin resolver.\n";
             }
 
-            MessageBox.Show(mensaje, "Predicción");
+            new FormAviso("Aviso", mensaje).ShowDialog();
         }
 
         private void btnAplicarVel_Click(object sender, EventArgs e)
@@ -345,7 +345,7 @@ namespace InterfazGrafica
         // Indica al usuario cómo consultar los datos de los vuelos mediante la lista o haciendo clic en un avión
         private void btnDatos_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Funcionalidad deshabilitada para listas en V2.", "Aviso");
+            new FormAviso("Aviso", "Funcionalidad deshabilitada para listas en V2.").ShowDialog();
         }
 
         //Muestra los datos del vuelo clicado (ID, compañía, velocidad, posición) y la distancia con todos los demás
@@ -396,7 +396,7 @@ namespace InterfazGrafica
             }
 
             // Mostramos el cuadro con toda la información
-            MessageBox.Show(info, "Información y Distancias - " + planSeleccionado.GetId(), MessageBoxButtons.OK, MessageBoxIcon.Information);
+            new FormAviso("Información y Distancias - " + planSeleccionado.GetId(), info).ShowDialog();
         }
         private void btnGuardar_Click(object sender, EventArgs e)
         {
@@ -413,11 +413,11 @@ namespace InterfazGrafica
                 try
                 {
                     listaVuelos.GuardarEnArchivo(sfd.FileName);
-                    MessageBox.Show("Simulación guardada correctamente.");
+                    new FormAviso("Aviso", "Simulación guardada correctamente.").ShowDialog();
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error al guardar el archivo: " + ex.Message);
+                    new FormAviso("Aviso", "Error al guardar el archivo: " + ex.Message).ShowDialog();
                 }
             }
         }
@@ -428,13 +428,14 @@ namespace InterfazGrafica
             timerSimulador.Stop();
         }
 
-
-        //// Dibuja las trayectorias, círculos de seguridad e identificadores de todos los vuelos en el panel
+        // Dibuja las trayectorias, círculos de seguridad, aviones e identificadores en el panel
         private void panelEspacioAereo_Paint(object sender, PaintEventArgs e)
         {
-            if (listaVuelos == null || listaVuelos.GetCount() == 0) return;
+            if (this.listaVuelos == null || this.listaVuelos.GetCount() == 0) return;
 
             Graphics graphics = e.Graphics;
+            graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+
             Pen penTrayectoria = new Pen(Color.Gray, 1);
             Font fontID = new Font("Arial", 9, FontStyle.Bold);
             Brush brushID = Brushes.White;
@@ -443,10 +444,10 @@ namespace InterfazGrafica
             int radioSeguridad = (int)this.distanciaSeg;
             int mitadAvion = 10;
 
-            //Dibujar trayectorias
-            for (int i = 0; i < listaVuelos.GetCount(); i++)
+            // Dibujar trayectorias
+            for (int i = 0; i < this.listaVuelos.GetCount(); i++)
             {
-                FlightPlan plan = listaVuelos.GetFlightPlan(i);
+                FlightPlan plan = this.listaVuelos.GetFlightPlan(i);
                 if (plan != null)
                 {
                     double curX = plan.GetCurrentPosition().GetX() + centro;
@@ -478,8 +479,9 @@ namespace InterfazGrafica
                 }
             }
             penTrayectoria.Dispose();
+
             // Dibujar waypoints pasivos (si existen)
-            List<Waypoint> waypoints = listaVuelos.GetWaypoints();
+            List<Waypoint> waypoints = this.listaVuelos.GetWaypoints();
             if (waypoints != null && waypoints.Count > 0)
             {
                 using (Pen penWp = new Pen(Color.Cyan, 2))
@@ -495,44 +497,52 @@ namespace InterfazGrafica
                         int wx = (int)Math.Round(wp.GetX()) + centro;
                         int wy = (int)Math.Round(wp.GetY()) + centro;
 
-                        // Dibujamos un rombo sencillo + etiqueta para distinguirlo de los aviones
                         Point[] rombo = new Point[]
                         {
-                            new Point(wx, wy - radioWp),
-                            new Point(wx + radioWp, wy),
-                            new Point(wx, wy + radioWp),
-                            new Point(wx - radioWp, wy)
+                    new Point(wx, wy - radioWp),
+                    new Point(wx + radioWp, wy),
+                    new Point(wx, wy + radioWp),
+                    new Point(wx - radioWp, wy)
                         };
 
                         graphics.DrawPolygon(penWp, rombo);
-                        string textoWp = wp.GetNombre() ?? "";
-                        Font fuenteSegura = fontWp ?? SystemFonts.DefaultFont;
-                        Brush brochaSegura = brushWp ?? Brushes.Cyan;
+                        string textoWp = wp.GetNombre();
 
                         if (!string.IsNullOrEmpty(textoWp))
                         {
-                            graphics.DrawString(textoWp, fuenteSegura, brushWp ?? Brushes.Cyan, wx + 8, wy - 6);
+                            graphics.DrawString(textoWp, fontWp, brushWp, wx + 8, wy - 6);
                         }
                     }
                 }
             }
-            //Dibujamos los círculos de seguridad y comprobamos conflictos
-            for (int i = 0; i < listaVuelos.GetCount(); i++)
+
+            // Dibujar círculos de seguridad, aviones y comprobar conflictos
+            for (int i = 0; i < this.listaVuelos.GetCount(); i++)
             {
-                FlightPlan plan = listaVuelos.GetFlightPlan(i);
-                PictureBox pb = dibujosAviones[i];
+                FlightPlan plan = this.listaVuelos.GetFlightPlan(i);
+                PictureBox pb = this.dibujosAviones[i];
 
                 if (plan != null)
                 {
+                    pb.BackColor = Color.Transparent;
+                    pb.BorderStyle = BorderStyle.None;
+
+                    int centroX = pb.Location.X + mitadAvion;
+                    int centroY = pb.Location.Y + mitadAvion;
+                    float destinoX = (float)(plan.GetFinalPosition().GetX() + centro);
+                    float destinoY = (float)(plan.GetFinalPosition().GetY() + centro);
+
+                    Color colorAvion = Color.DeepSkyBlue;
+
                     if (!plan.EstaDestino())
                     {
                         bool enConflicto = false;
-                        for (int j = 0; j < listaVuelos.GetCount(); j++)
+                        for (int j = 0; j < this.listaVuelos.GetCount(); j++)
                         {
                             if (i != j)
                             {
-                                FlightPlan otroPlan = listaVuelos.GetFlightPlan(j);
-                                if (otroPlan != null && !otroPlan.EstaDestino() && plan.Conflicto(otroPlan, distanciaSeg))
+                                FlightPlan otroPlan = this.listaVuelos.GetFlightPlan(j);
+                                if (otroPlan != null && !otroPlan.EstaDestino() && plan.Conflicto(otroPlan, this.distanciaSeg))
                                 {
                                     enConflicto = true;
                                     break;
@@ -547,37 +557,44 @@ namespace InterfazGrafica
                         {
                             colorCirculo = Color.Red;
                             grosor = 3;
-                            pb.BackColor = Color.Red;
+                            colorAvion = Color.Red;
                         }
                         else
                         {
                             colorCirculo = Color.Green;
                             grosor = 2;
-                            pb.BackColor = Color.Blue;
+                            colorAvion = Color.DeepSkyBlue;
                         }
 
                         using (Pen penSeguridad = new Pen(colorCirculo, grosor))
                         {
-                            int centroX = pb.Location.X + mitadAvion;
-                            int centroY = pb.Location.Y + mitadAvion;
-
                             graphics.DrawEllipse(penSeguridad, centroX - radioSeguridad, centroY - radioSeguridad, radioSeguridad * 2, radioSeguridad * 2);
                         }
+                    }
+                    else
+                    {
+                        colorAvion = Color.Silver;
+                    }
+
+                    using (SolidBrush brushAvion = new SolidBrush(colorAvion))
+                    {
+                        DibujarAvion(graphics, brushAvion, centroX, centroY, destinoX, destinoY);
                     }
 
                     graphics.DrawString(plan.GetId(), fontID, brushID, pb.Location.X + 22, pb.Location.Y - 5);
                 }
-            }   
-            // NUEVO: cruces rojas en los puntos de conflicto predichos
-            if (mostrandoCruces)
+            }
+
+            // Cruces rojas en los puntos de conflicto predichos
+            if (this.mostrandoCruces)
             {
                 using (Pen penCruz = new Pen(Color.Red, 3))
                 {
-                    int tam = 8; // medio tamaño de la cruz en píxeles
-                    for (int k = 0; k < cruces.Count; k++)
+                    int tam = 8;
+                    for (int k = 0; k < this.cruces.Count; k++)
                     {
-                        int cx = (int)Math.Round(cruces[k].GetX()) + centro;
-                        int cy = (int)Math.Round(cruces[k].GetY()) + centro;
+                        int cx = (int)Math.Round(this.cruces[k].GetX()) + centro;
+                        int cy = (int)Math.Round(this.cruces[k].GetY()) + centro;
 
                         graphics.DrawLine(penCruz, cx - tam, cy - tam, cx + tam, cy + tam);
                         graphics.DrawLine(penCruz, cx - tam, cy + tam, cx + tam, cy - tam);
@@ -585,7 +602,37 @@ namespace InterfazGrafica
                 }
             }
         }
-        
+
+        // Dibuja la silueta de un avión centrada en (x, y) y orientada hacia su destino
+        private void DibujarAvion(Graphics g, Brush brocha, float x, float y, float destinoX, float destinoY)
+        {
+            float dx = destinoX - x;
+            float dy = destinoY - y;
+            float angulo = (float)(Math.Atan2(dy, dx) * 180.0 / Math.PI);
+
+            PointF[] silueta = new PointF[]
+            {
+        new PointF(11, 0),
+        new PointF(3, 2),
+        new PointF(-2, 10),
+        new PointF(-5, 10),
+        new PointF(-2, 2),
+        new PointF(-9, 5),
+        new PointF(-7, 0),
+        new PointF(-9, -5),
+        new PointF(-2, -2),
+        new PointF(-5, -10),
+        new PointF(-2, -10),
+        new PointF(3, -2)
+            };
+
+            System.Drawing.Drawing2D.GraphicsState estado = g.Save();
+            g.TranslateTransform(x, y);
+            g.RotateTransform(angulo);
+            g.FillPolygon(brocha, silueta);
+            g.Restore(estado);
+        }
+
 
         // Si se hace clic sobre una cruz de conflicto, muestra entre qué vuelos es el conflicto
         private void panelEspacioAereo_MouseClick(object sender, MouseEventArgs e)
@@ -654,7 +701,7 @@ namespace InterfazGrafica
 
             if (listaVuelos == null || cmbAvionRumbo.SelectedIndex < 0)
             {
-                MessageBox.Show("Selecciona un avión primero.");
+                new FormAviso("Aviso", "Selecciona un avión primero.").ShowDialog();
                 return;
             }
 
@@ -673,7 +720,7 @@ namespace InterfazGrafica
                 }
                 else
                 {
-                    MessageBox.Show("Introduce un valor numérico válido en grados.");
+                    new FormAviso("Aviso", "Introduce un valor numérico válido en grados.").ShowDialog();
                     return;
                 }
             }
@@ -681,7 +728,7 @@ namespace InterfazGrafica
             {
                 if (cmbWaypoint.SelectedIndex < 0)
                 {
-                    MessageBox.Show("No hay ningún waypoint seleccionado.");
+                    new FormAviso("Aviso", "No hay ningún waypoint seleccionado.").ShowDialog();
                     return;
                 }
 
@@ -693,7 +740,7 @@ namespace InterfazGrafica
             }
             else
             {
-                MessageBox.Show("Marca si quieres cambiar el rumbo por grados o hacia un waypoint.");
+                new FormAviso("Aviso", "Marca si quieres cambiar el rumbo por grados o hacia un waypoint.").ShowDialog();
                 return;
             }
 

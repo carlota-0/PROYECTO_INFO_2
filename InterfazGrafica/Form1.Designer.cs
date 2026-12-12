@@ -52,8 +52,9 @@
             panel4 = new Panel();
             lblValorCiclo = new Label();
             lblTiempoCiclo = new Label();
-            button1 = new Button();
-            button2 = new Button();
+            btnAnalisis = new Button();
+            btnAuditoria = new Button();
+            btnCerrarSesion = new Button();
             menuStrip1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
@@ -66,8 +67,8 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { menuOpciones });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Padding = new Padding(5, 2, 0, 2);
-            menuStrip1.Size = new Size(874, 33);
+            menuStrip1.Padding = new Padding(4, 1, 0, 1);
+            menuStrip1.Size = new Size(874, 31);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -147,7 +148,7 @@
             lblTituloPrincipal.AutoSize = true;
             lblTituloPrincipal.Font = new Font("SimHei", 20F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTituloPrincipal.ForeColor = Color.Azure;
-            lblTituloPrincipal.Location = new Point(67, 61);
+            lblTituloPrincipal.Location = new Point(63, 65);
             lblTituloPrincipal.Name = "lblTituloPrincipal";
             lblTituloPrincipal.Size = new Size(353, 40);
             lblTituloPrincipal.TabIndex = 1;
@@ -158,7 +159,7 @@
             lblSubstitulo.AutoSize = true;
             lblSubstitulo.Font = new Font("SimHei", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSubstitulo.ForeColor = Color.Azure;
-            lblSubstitulo.Location = new Point(67, 119);
+            lblSubstitulo.Location = new Point(63, 123);
             lblSubstitulo.Name = "lblSubstitulo";
             lblSubstitulo.Size = new Size(529, 20);
             lblSubstitulo.TabIndex = 2;
@@ -169,7 +170,7 @@
             lblAvionDecorativo.AutoSize = true;
             lblAvionDecorativo.Font = new Font("Segoe UI Symbol", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblAvionDecorativo.ForeColor = Color.LightBlue;
-            lblAvionDecorativo.Location = new Point(679, 64);
+            lblAvionDecorativo.Location = new Point(671, 78);
             lblAvionDecorativo.Name = "lblAvionDecorativo";
             lblAvionDecorativo.Size = new Size(45, 38);
             lblAvionDecorativo.TabIndex = 3;
@@ -179,7 +180,7 @@
             // 
             panel1.BackColor = Color.LightBlue;
             panel1.ForeColor = Color.LightBlue;
-            panel1.Location = new Point(614, 129);
+            panel1.Location = new Point(610, 133);
             panel1.Name = "panel1";
             panel1.Size = new Size(180, 10);
             panel1.TabIndex = 4;
@@ -191,9 +192,9 @@
             panel2.Controls.Add(lblValorVuelos);
             panel2.Controls.Add(lblVuelosCargados);
             panel2.ForeColor = Color.Black;
-            panel2.Location = new Point(67, 191);
+            panel2.Location = new Point(63, 196);
             panel2.Name = "panel2";
-            panel2.Size = new Size(193, 82);
+            panel2.Size = new Size(193, 83);
             panel2.TabIndex = 5;
             // 
             // lblValorVuelos
@@ -221,7 +222,7 @@
             panel3.BackColor = SystemColors.ControlLightLight;
             panel3.Controls.Add(lblValorDistancia);
             panel3.Controls.Add(label1);
-            panel3.Location = new Point(301, 191);
+            panel3.Location = new Point(297, 196);
             panel3.Name = "panel3";
             panel3.Size = new Size(230, 82);
             panel3.TabIndex = 6;
@@ -240,7 +241,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(12, 13);
+            label1.Location = new Point(12, 12);
             label1.Name = "label1";
             label1.Size = new Size(206, 18);
             label1.TabIndex = 0;
@@ -251,7 +252,7 @@
             panel4.BackColor = SystemColors.ControlLightLight;
             panel4.Controls.Add(lblValorCiclo);
             panel4.Controls.Add(lblTiempoCiclo);
-            panel4.Location = new Point(576, 191);
+            panel4.Location = new Point(572, 196);
             panel4.Name = "panel4";
             panel4.Size = new Size(218, 82);
             panel4.TabIndex = 7;
@@ -270,29 +271,46 @@
             // 
             lblTiempoCiclo.AutoSize = true;
             lblTiempoCiclo.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTiempoCiclo.Location = new Point(38, 13);
+            lblTiempoCiclo.Location = new Point(38, 12);
             lblTiempoCiclo.Name = "lblTiempoCiclo";
             lblTiempoCiclo.Size = new Size(143, 18);
             lblTiempoCiclo.TabIndex = 0;
             lblTiempoCiclo.Text = "TIEMPO DE CICLO";
             // 
-            // button1
+            // btnAnalisis
             // 
-            button1.Location = new Point(645, 389);
-            button1.Name = "button1";
-            button1.Size = new Size(112, 34);
-            button1.TabIndex = 8;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
+            btnAnalisis.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAnalisis.Location = new Point(63, 394);
+            btnAnalisis.Name = "btnAnalisis";
+            btnAnalisis.Size = new Size(240, 44);
+            btnAnalisis.TabIndex = 8;
+            btnAnalisis.Text = "Análisis de sectores ATC";
+            btnAnalisis.UseVisualStyleBackColor = true;
+            btnAnalisis.Click += btnAnalisis_Click;
             // 
-            // button2
+            // btnAuditoria
             // 
-            button2.Location = new Point(645, 324);
-            button2.Name = "button2";
-            button2.Size = new Size(112, 34);
-            button2.TabIndex = 9;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
+            btnAuditoria.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAuditoria.Location = new Point(63, 326);
+            btnAuditoria.Name = "btnAuditoria";
+            btnAuditoria.Size = new Size(240, 38);
+            btnAuditoria.TabIndex = 9;
+            btnAuditoria.Text = "Informe Pre-Vuelo";
+            btnAuditoria.UseVisualStyleBackColor = true;
+            btnAuditoria.Click += btnAuditoria_Click;
+            // 
+            // btnCerrarSesion
+            // 
+            btnCerrarSesion.BackColor = SystemColors.ActiveCaptionText;
+            btnCerrarSesion.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCerrarSesion.ForeColor = SystemColors.ControlLightLight;
+            btnCerrarSesion.Location = new Point(671, 474);
+            btnCerrarSesion.Name = "btnCerrarSesion";
+            btnCerrarSesion.Size = new Size(181, 34);
+            btnCerrarSesion.TabIndex = 10;
+            btnCerrarSesion.Text = "CERRAR SESIÓN";
+            btnCerrarSesion.UseVisualStyleBackColor = false;
+            btnCerrarSesion.Click += btnCerrarSesion_Click;
             // 
             // Form1
             // 
@@ -300,8 +318,9 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(874, 529);
-            Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(btnCerrarSesion);
+            Controls.Add(btnAuditoria);
+            Controls.Add(btnAnalisis);
             Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel2);
@@ -346,13 +365,14 @@
         private Panel panel2;
         private Panel panel3;
         private Panel panel4;
-        private Button button1;
-        private Button button2;
+        private Button btnAnalisis;
+        private Button btnAuditoria;
         private Label lblValorVuelos;
         private Label lblVuelosCargados;
         private Label lblValorDistancia;
         private Label label1;
         private Label lblValorCiclo;
         private Label lblTiempoCiclo;
+        private Button btnCerrarSesion;
     }
 }

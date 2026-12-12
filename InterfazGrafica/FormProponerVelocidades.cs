@@ -134,14 +134,14 @@ namespace InterfazGrafica
             OfrecerFichero(cambios);
 
             this.DialogResult = DialogResult.OK;
-            MessageBox.Show("Se han aplicado los cambios a las velocidades de los vuelos.");
+            new FormAviso("Aviso", "Se han aplicado los cambios a las velocidades de los vuelos.").ShowDialog();
         }
 
         //Cierra el formulario sin modificar las velocidades de ningún vuelo
         private void btnSinCambios_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;   // cierra el formulario
-            MessageBox.Show("No se han aplicado cambios a las velocidades de los vuelos.");
+            new FormAviso("Aviso", "No se han aplicado cambios a las velocidades de los vuelos.").ShowDialog();
         }
 
         // Pregunta si se quiere guardar los cambios y, si la respuesta es sí, los añade al fichero de cambios
@@ -168,11 +168,11 @@ namespace InterfazGrafica
             try
             {
                 cambios.GuardarEnArchivo(ruta);
-                MessageBox.Show("Cambios añadidos al fichero:\n" + ruta);
+                new FormAviso("Aviso", "Cambios añadidos al fichero:\n" + ruta).ShowDialog();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al guardar el fichero: " + ex.Message);
+                new FormAviso("Aviso", "Error al guardar el fichero: " + ex.Message).ShowDialog();
             }
         }
 

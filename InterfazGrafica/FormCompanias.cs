@@ -26,7 +26,7 @@ namespace InterfazGrafica
             {
                 if (!gestion.Iniciar())
                 {
-                    MessageBox.Show("Error: No se encuentra el fichero de la base de datos (usuarios.db).");
+                    new FormAviso("Aviso", "Error: No se encuentra el fichero de la base de datos (usuarios.db).").ShowDialog();
                     Close();
                     return;
                 }
@@ -34,7 +34,7 @@ namespace InterfazGrafica
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al abrir la base de datos: " + ex.Message);
+                new FormAviso("Aviso", "Error al abrir la base de datos: " + ex.Message).ShowDialog();
                 Close();
             }
         }
@@ -66,17 +66,17 @@ namespace InterfazGrafica
 
             if (nombre == "")
             {
-                MessageBox.Show("Escribe el nombre de la compañía.");
+                new FormAviso("Aviso", "Escribe el nombre de la compañía.").ShowDialog();
                 return;
             }
             if (telefono == "")
             {
-                MessageBox.Show("Escribe el teléfono de la compañía.");
+                new FormAviso("Aviso", "Escribe el teléfono de la compañía.").ShowDialog();
                 return;
             }
             if (!email.Contains("@") || !email.Contains("."))
             {
-                MessageBox.Show("El email no es válido, escribe algo como nombre@dominio.com");
+                new FormAviso("Aviso", "El email no es válido, escribe algo como nombre@dominio.com").ShowDialog();
                 return;
             }
 
@@ -86,7 +86,7 @@ namespace InterfazGrafica
 
                 if (resultado == 0)
                 {
-                    MessageBox.Show("Compañía añadida correctamente.");
+                    new FormAviso("Aviso", "Compañía añadida correctamente.").ShowDialog();
                     txtNombre.Clear();
                     txtTelefono.Clear();
                     txtEmail.Clear();
@@ -94,16 +94,16 @@ namespace InterfazGrafica
                 }
                 else if (resultado == -1)
                 {
-                    MessageBox.Show("Error: Ya existe una compañía con ese nombre.");
+                    new FormAviso("Aviso", "Error: Ya existe una compañía con ese nombre.").ShowDialog();
                 }
                 else
                 {
-                    MessageBox.Show("Error desconocido al añadir la compañía.");
+                    new FormAviso("Aviso", "Error desconocido al añadir la compañía.").ShowDialog();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al guardar en la base de datos: " + ex.Message);
+                new FormAviso("Aviso", "Error al guardar en la base de datos: " + ex.Message).ShowDialog();
             }
         }
 
@@ -111,7 +111,7 @@ namespace InterfazGrafica
         {
             if (dgvCompanias.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Selecciona primero una compañía de la tabla.");
+                new FormAviso("Aviso", "Selecciona primero una compañía de la tabla.").ShowDialog();
                 return;
             }
 
@@ -132,12 +132,12 @@ namespace InterfazGrafica
                 }
                 else
                 {
-                    MessageBox.Show("No se ha podido eliminar la compañía.");
+                    new FormAviso("Aviso", "No se ha podido eliminar la compañía.").ShowDialog();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al eliminar de la base de datos: " + ex.Message);
+                new FormAviso("Aviso", "Error al eliminar de la base de datos: " + ex.Message).ShowDialog();
             }
         }
 

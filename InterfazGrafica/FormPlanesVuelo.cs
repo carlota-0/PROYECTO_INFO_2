@@ -53,21 +53,21 @@ namespace InterfazGrafica
             string id1 = textID1.Text.Trim();
             if (id1 == "")
             {
-                MessageBox.Show("Vuelo 1: ID vacía, escribe un identificador");
+                new FormAviso("Aviso", "Vuelo 1: ID vacía, escribe un identificador").ShowDialog();
                 return;
             }
 
             string comp1 = textCompania1.Text.Trim();
             if (comp1 == "")
             {
-                MessageBox.Show("Vuelo 1: Compañía vacía, escribe una compañía.");
+                new FormAviso("Aviso", "Vuelo 1: Compañía vacía, escribe una compañía.").ShowDialog();
                 return;
             }
 
             string[] ini1 = Ini1.Text.Split(",");
             if (ini1.Length != 2)
             {
-                MessageBox.Show("Vuelo 1: Posición inicial incorrecta, escribe x,y");
+                new FormAviso("Aviso", "Vuelo 1: Posición inicial incorrecta, escribe x,y").ShowDialog();
                 return;
             }
             try
@@ -78,14 +78,14 @@ namespace InterfazGrafica
             }
             catch
             {
-                MessageBox.Show("Vuelo 1: Posición inicial incorrecta, escribe x,y");
+                new FormAviso("Aviso", "Vuelo 1: Posición inicial incorrecta, escribe x,y").ShowDialog();
                 return;
             }
 
             string[] fin1 = Fin1.Text.Split(",");
             if (fin1.Length != 2)
             {
-                MessageBox.Show("Vuelo 1: Posición final incorrecta, escribe x,y");
+                new FormAviso("Aviso", "Vuelo 1: Posición final incorrecta, escribe x,y").ShowDialog();
                 return;
             }
 
@@ -96,7 +96,7 @@ namespace InterfazGrafica
             }
             catch
             {
-                MessageBox.Show("Vuelo 1: Posición final incorrecta, escribe x,y");
+                new FormAviso("Aviso", "Vuelo 1: Posición final incorrecta, escribe x,y").ShowDialog();
                 return;
             }
 
@@ -106,20 +106,20 @@ namespace InterfazGrafica
             }
             catch
             {
-                MessageBox.Show("Vuelo 1: Velocidad incorrecta, escribe un número");
+                new FormAviso("Aviso", "Vuelo 1: Velocidad incorrecta, escribe un número").ShowDialog();
                 return;
             }
 
             if (vel1 <= 0)
             {
-                MessageBox.Show("Vuelo 1: Velocidad incorrecta, escribe un número mayor que 0");
+                new FormAviso("Aviso", "Vuelo 1: Velocidad incorrecta, escribe un número mayor que 0").ShowDialog();
                 return;
 
             }
 
             if (x1 == xf1 && y1 == yf1)
             {
-                MessageBox.Show("Vuelo 1: Posición inicial y final no pueden ser iguales");
+                new FormAviso("Aviso", "Vuelo 1: Posición inicial y final no pueden ser iguales").ShowDialog();
                 return;
             }
 
@@ -128,21 +128,21 @@ namespace InterfazGrafica
             string id2 = textID2.Text.Trim();
             if (id2 == "")
             {
-                MessageBox.Show("Vuelo 2: ID vacía, escribe un identificador");
+                new FormAviso("Aviso", "Vuelo 2: ID vacía, escribe un identificador").ShowDialog();
                 return;
 
             }
             string comp2 = textCompania2.Text.Trim();
             if (comp2 == "")
             {
-                MessageBox.Show("Vuelo 2: Compañía vacía, escribe una compañía.");
+                new FormAviso("Aviso", "Vuelo 2: Compañía vacía, escribe una compañía.").ShowDialog();
                 return;
             }
 
             string[] ini2 = Ini2.Text.Split(",");
             if (ini2.Length != 2)
             {
-                MessageBox.Show("Vuelo 2: Posición inicial incorrecta, escribe x,y");
+                new FormAviso("Aviso", "Vuelo 2: Posición inicial incorrecta, escribe x,y").ShowDialog();
                 return;
             }
             try
@@ -153,14 +153,14 @@ namespace InterfazGrafica
             }
             catch
             {
-                MessageBox.Show("Vuelo 2: Posición inicial incorrecta, escribe x,y");
+                new FormAviso("Aviso", "Vuelo 2: Posición inicial incorrecta, escribe x,y").ShowDialog();
                 return;
             }
 
             string[] fin2 = Fin2.Text.Split(",");
             if (fin2.Length != 2)
             {
-                MessageBox.Show("Vuelo 2: Posición final incorrecta, escribe x,y");
+                new FormAviso("Aviso", "Vuelo 2: Posición final incorrecta, escribe x,y").ShowDialog();
                 return;
             }
             try
@@ -170,7 +170,7 @@ namespace InterfazGrafica
             }
             catch
             {
-                MessageBox.Show("Vuelo 2: Posición final incorrecta, escribe x,y");
+                new FormAviso("Aviso", "Vuelo 2: Posición final incorrecta, escribe x,y").ShowDialog();
                 return;
             }
 
@@ -180,26 +180,26 @@ namespace InterfazGrafica
             }
             catch
             {
-                MessageBox.Show("Vuelo 2: Velocidad incorrecta, escribe un número");
+                new FormAviso("Aviso", "Vuelo 2: Velocidad incorrecta, escribe un número").ShowDialog();
                 return;
             }
 
             if (vel2 <= 0)
             {
-                MessageBox.Show("Vuelo 2: Velocidad incorrecta, escribe un número mayor que 0");
+                new FormAviso("Aviso", "Vuelo 2: Velocidad incorrecta, escribe un número mayor que 0").ShowDialog();
                 return;
 
             }
 
             if (x2 == xf2 && y2 == yf2)
             {
-                MessageBox.Show("Vuelo 2: Posición inicial y final no pueden ser iguales");
+                new FormAviso("Aviso", "Vuelo 2: Posición inicial y final no pueden ser iguales").ShowDialog();
                 return;
             }
 
             if (id1.ToUpper() == id2.ToUpper())
             {
-                MessageBox.Show("Los identificadores de los vuelos no pueden ser iguales");
+                new FormAviso("Aviso", "Los identificadores de los vuelos no pueden ser iguales").ShowDialog();
                 return;
             }
 

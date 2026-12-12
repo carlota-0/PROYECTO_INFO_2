@@ -69,7 +69,7 @@
             // 
             // btnAceptar
             // 
-            btnAceptar.Location = new Point(39, 199);
+            btnAceptar.Location = new Point(187, 338);
             btnAceptar.Name = "btnAceptar";
             btnAceptar.Size = new Size(112, 34);
             btnAceptar.TabIndex = 3;
@@ -79,7 +79,7 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(199, 199);
+            btnCancelar.Location = new Point(347, 338);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(112, 34);
             btnCancelar.TabIndex = 4;
@@ -92,7 +92,7 @@
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
-            ClientSize = new Size(695, 279);
+            ClientSize = new Size(653, 434);
             Controls.Add(btnCancelar);
             Controls.Add(btnAceptar);
             Controls.Add(lblMensaje);

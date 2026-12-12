@@ -64,13 +64,13 @@ namespace InterfazGrafica
 
                 if (!double.TryParse(texto, out nuevas[i]))
                 {
-                    MessageBox.Show("Vuelo " + lista.GetFlightPlan(i).GetId() + ": escribe un número");
+                    new FormAviso("Aviso", "Vuelo " + lista.GetFlightPlan(i).GetId() + ": escribe un número").ShowDialog();
                     return;
                 }
 
                 if (nuevas[i] <= 0)
                 {
-                    MessageBox.Show("Vuelo " + lista.GetFlightPlan(i).GetId() + ": la velocidad debe ser mayor que 0");
+                    new FormAviso("Aviso", "Vuelo " + lista.GetFlightPlan(i).GetId() + ": la velocidad debe ser mayor que 0").ShowDialog();
                     return;
                 }
             }
@@ -92,7 +92,7 @@ namespace InterfazGrafica
 
             lista.Restart();
             aplicado = true;
-            MessageBox.Show("Velocidades aplicadas.");
+            new FormAviso("Aviso", "Velocidades aplicadas.").ShowDialog();
 
             // Preguntamos si quiere generar el fichero de cambios
             OfrecerFichero(cambios);
@@ -122,11 +122,11 @@ namespace InterfazGrafica
             try
             {
                 cambios.GuardarEnArchivo(ruta);
-                MessageBox.Show("Cambios añadidos al fichero:\n" + ruta);
+                new FormAviso("Aviso", "Cambios añadidos al fichero:\n" + ruta).ShowDialog();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al guardar el fichero: " + ex.Message);
+                new FormAviso("Aviso", "Error al guardar el fichero: " + ex.Message).ShowDialog();
             }
         }
 
