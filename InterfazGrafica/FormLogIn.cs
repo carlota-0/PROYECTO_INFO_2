@@ -62,8 +62,21 @@ namespace InterfazGrafica
                     new FormAviso("Acceso correcto", "¡Bienvenid@ " + user + "!").ShowDialog();
                     Form1 menuPrincipal = new Form1();
                     this.Hide();
-                    menuPrincipal.ShowDialog();
-                    this.Close();
+
+                    DialogResult resultado = menuPrincipal.ShowDialog();
+
+                    // Si el usuario ha cerrado sesión, volvemos al Login
+                    if (resultado == DialogResult.OK)
+                    {
+                        txtUsuario.Clear();
+                        txtPassword.Clear();
+
+                        this.Show();
+                    }
+                    else
+                    {
+                        this.Close();
+                    }
                 }
                 else
                 {
@@ -118,6 +131,22 @@ namespace InterfazGrafica
                 this.gestion.Cerrar();
                 new FormAviso("Error de base de datos", "Error al registrar en la base de datos: " + ex.Message).ShowDialog();
             }
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelLogin_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnRecuperar_Click(object sender, EventArgs e)
+        {
+            FormRecuperarContrasena f = new FormRecuperarContrasena();
+            f.ShowDialog();
         }
     }
 }

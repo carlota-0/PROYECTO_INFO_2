@@ -81,5 +81,27 @@ namespace FlightLib
                 return -2;
             }
         }
+        // Cambia la contraseña de un usuario registrado
+        // Devuelve 1 si se ha cambiado correctamente y 0 si no existe el usuario
+        public int CambiarContrasena(string user, string nueva)
+        {
+            string sql = "UPDATE usuarios SET password = @nueva WHERE username = @user";
+
+            SQLiteCommand command = new SQLiteCommand(sql, cnx);
+
+            command.Parameters.AddWithValue("@nueva", nueva);
+            command.Parameters.AddWithValue("@user", user);
+
+            int filas = command.ExecuteNonQuery();
+
+            if (filas == 1)
+            {
+                return 1;
+            }
+            else
+            {
+                return 0;
+            }
+        }
     }
 }

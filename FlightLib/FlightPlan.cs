@@ -14,6 +14,8 @@ namespace FlightLib
         private double velocidad;
         private Stack<Position> historialPosiciones;
         private Stack<Position> historialDestinos;
+        private bool sectorPreparado = false;
+        private Position destinoOriginal;
 
         //CONSTRUCTORES
         public FlightPlan(string id, string company, double cpx, double cpy, double fpx, double fpy, double velocidad)
@@ -23,6 +25,7 @@ namespace FlightLib
             this.initialPosition = new Position(cpx, cpy);
             this.currentPosition = new Position(cpx, cpy);
             this.finalPosition = new Position(fpx, fpy);
+            this.destinoOriginal = new Position(fpx, fpy);
             this.velocidad = velocidad;
             this.historialPosiciones = new Stack<Position>();
             this.historialDestinos = new Stack<Position>();
@@ -48,12 +51,67 @@ namespace FlightLib
         public void SetVelocidad(double velocidad)
         { this.velocidad = velocidad; }
 
+        // Devuelve las posiciones anteriores del avión
+        public Position[] GetHistorialPosiciones()
+        {
+            return historialPosiciones.ToArray();
+        }
+
 
         //Prolonga la trayectoria del avión hasta el borde del sector
-        public void ExtenderHastaBordeSector(double anchoSector, double altoSector)
+        // Coloca el avión en el borde de entrada del espacio aéreo
+        public void PrepararSector(double anchoSector, double altoSector)
         {
+            if (sectorPreparado == true)
+                return;
+
             double x0 = initialPosition.GetX();
             double y0 = initialPosition.GetY();
+
+            // Calculamos el vector en sentido contrario al vuelo
+            double dx = x0 - finalPosition.GetX();
+            double dy = y0 - finalPosition.GetY();
+
+            double t = double.MaxValue;
+
+            if (dx > 0)
+            {
+                t = Math.Min(t, (anchoSector - x0) / dx);
+            }
+            else if (dx < 0)
+            {
+                t = Math.Min(t, (0 - x0) / dx);
+            }
+
+            if (dy > 0)
+            {
+                t = Math.Min(t, (altoSector - y0) / dy);
+            }
+            else if (dy < 0)
+            {
+                t = Math.Min(t, (0 - y0) / dy);
+            }
+
+            if (t == double.MaxValue || t < 0)
+                return;
+
+            // Calculamos la nueva posición inicial
+            initialPosition = new Position(x0 + t * dx, y0 + t * dy);
+
+            currentPosition = new Position(
+                initialPosition.GetX(),
+                initialPosition.GetY());
+
+            // Prolongamos la trayectoria hasta el borde de salida
+            ExtenderHastaBordeSector(anchoSector, altoSector);
+
+            destinoOriginal = finalPosition;
+            sectorPreparado = true;
+        }
+        public void ExtenderHastaBordeSector(double anchoSector, double altoSector)
+        {
+            double x0 = currentPosition.GetX();
+            double y0 = currentPosition.GetY();
             double dx = finalPosition.GetX() - x0;
             double dy = finalPosition.GetY() - y0;
 
@@ -79,7 +137,7 @@ namespace FlightLib
             }
 
             // Si no hay dirección o el vuelo ya está fuera del sector, no cambiamos nada
-            if (t == double.MaxValue || t <= 0)
+            if (t == double.MaxValue || t < 0)
                 return;
 
             finalPosition = new Position(x0 + t * dx, y0 + t * dy);
@@ -93,11 +151,11 @@ namespace FlightLib
         {
             //Calculamos las razones trigonométricas
             double hipotenusa = Math.Sqrt((finalPosition.GetX() - currentPosition.GetX()) * (finalPosition.GetX() - currentPosition.GetX()) + (finalPosition.GetY() - currentPosition.GetY()) * (finalPosition.GetY() - currentPosition.GetY()));
-            if (hipotenusa == 0)
-                return;
-
             historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
             historialDestinos.Push(new Position(finalPosition.GetX(), finalPosition.GetY()));
+
+            if (hipotenusa == 0)
+                return;
 
             //Calculamos la distancia recorrida en el tiempo dado
             double distancia = tiempo * this.velocidad / 60;
@@ -143,6 +201,8 @@ namespace FlightLib
         public void Restart()
         {
             this.currentPosition = new Position(initialPosition.GetX(), initialPosition.GetY());
+            this.finalPosition = destinoOriginal; // Recupera el destino original
+
             this.historialPosiciones.Clear(); //vacia su historial de movimientos
             this.historialDestinos.Clear();
         }
@@ -239,6 +299,11 @@ namespace FlightLib
         // Devuelve: true si hay conflicto ahora o lo habrá en el futuro, false si no.
         public bool HabraConflicto(FlightPlan b, double distanciaSeguridad)
         {
+            // Si uno de los aviones ha salido del sector, no hay conflicto
+            if (this.EstaDestino() || b.EstaDestino())
+            {
+                return false;
+            }
             // Si ya hay pérdida de separación ahora mismo, no hace falta predecir nada
             if (this.Conflicto(b, distanciaSeguridad))
                 return true;
@@ -311,6 +376,11 @@ namespace FlightLib
         // Devuelve null si no habrá conflicto.
         public Position PuntoConflicto(FlightPlan b, double distanciaSeguridad)
         {
+            // Si uno de los aviones ha salido del sector, no hay punto de conflicto
+            if (this.EstaDestino() || b.EstaDestino())
+            {
+                return null;
+            }
             // Velocidad de A (igual que en HabraConflicto)
             double dxA = finalPosition.GetX() - currentPosition.GetX();
             double dyA = finalPosition.GetY() - currentPosition.GetY();

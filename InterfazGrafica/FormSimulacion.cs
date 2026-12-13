@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using System.Collections.Generic;
 using System.Drawing.Drawing2D;
 using FlightLib;
+using System.Reflection;
 
 namespace InterfazGrafica
 {
@@ -21,33 +22,45 @@ namespace InterfazGrafica
         private bool mostrandoCruces = false;
 
         //inicializa el formulario de simulación con la lista de vuelos, distancia de seguridad y tiempo de ciclo
+        //inicializa el formulario de simulación con la lista de vuelos, distancia de seguridad y tiempo de ciclo
         public FormSimulacion(FlightPlanList listaVuelos, double distancia, double tiempoCiclo)
         {
             this.listaVuelos = listaVuelos;
             this.distanciaSeg = distancia;
             this.tiempoCiclo = tiempoCiclo;
 
-
             InitializeComponent();
+
+            // Activamos el doble búfer para evitar el parpadeo
+            typeof(Panel).GetProperty("DoubleBuffered",
+                BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(panelEspacioAereo, true);
+
             panelEspacioAereo.MouseClick += new MouseEventHandler(this.panelEspacioAereo_MouseClick);
             ConfigurarAviones();
-
         }
         private void FormSimulacion_Load(object sender, EventArgs e)
         {
             panelEspacioAereo.BackColor = Color.Black;
 
-            double anchoPanel = panelEspacioAereo.Width;
-            double altoPanel = panelEspacioAereo.Height;
+            double anchoPanel = panelEspacioAereo.ClientSize.Width - 20;
+            double altoPanel = panelEspacioAereo.ClientSize.Height - 20;
 
             for (int i = 0; i < listaVuelos.GetCount(); i++)
             {
                 FlightPlan plan = listaVuelos.GetFlightPlan(i);
                 if (plan != null)
                 {
-                    plan.ExtenderHastaBordeSector(anchoPanel, altoPanel);
+                    plan.PrepararSector(anchoPanel, altoPanel);
+
+                    dibujosAviones[i].Location = new Point(
+                        (int)plan.GetCurrentPosition().GetX(),
+                        (int)plan.GetCurrentPosition().GetY());
+
+                    dibujosAviones[i].Visible = !plan.EstaDestino();
                 }
             }
+
             panelEspacioAereo.Invalidate();
             ActualizarCombosRumbo();
             CargarEspacioAereo(EspacioAereoInicial);
@@ -65,7 +78,8 @@ namespace InterfazGrafica
                     PictureBox pb = new PictureBox();
                     pb.Width = 20;
                     pb.Height = 20;
-                    pb.BackColor = Color.Blue;
+                    pb.BackColor = Color.Transparent;
+                    pb.BorderStyle = BorderStyle.None;
                     pb.Location = new Point((int)plan.GetInitialPosition().GetX(), (int)plan.GetInitialPosition().GetY());
                     pb.Tag = plan;
                     pb.Click += new EventHandler(this.avion_Click);
@@ -96,6 +110,16 @@ namespace InterfazGrafica
 
                     bool fueraDePanel = x < -20 || x > panelEspacioAereo.Width + 20 ||
                                         y < -20 || y > panelEspacioAereo.Height + 20;
+
+                    // Oculta el avión cuando llega al destino o sale del panel
+                    if (plan.EstaDestino() || fueraDePanel)
+                    {
+                        pb.Visible = false;
+                    }
+                    else
+                    {
+                        pb.Visible = true;
+                    }
 
                     if (!plan.EstaDestino() && !fueraDePanel)
                     {
@@ -157,6 +181,7 @@ namespace InterfazGrafica
         }
 
         // Devuelve todos los aviones a su posición inicial y actualiza el panel y el estado de alarma
+        // Devuelve todos los aviones a su posición inicial y actualiza el panel y el estado de alarma
         private void ReiniciarSimulacion()
         {
             for (int i = 0; i < listaVuelos.GetCount(); i++)
@@ -166,6 +191,9 @@ namespace InterfazGrafica
                 {
                     plan.Restart();
                     dibujosAviones[i].Location = new Point((int)plan.GetCurrentPosition().GetX(), (int)plan.GetCurrentPosition().GetY());
+
+                    // Vuelve a mostrar el avión
+                    dibujosAviones[i].Visible = true;
                 }
             }
 
@@ -234,8 +262,9 @@ namespace InterfazGrafica
                         double x = plan.GetCurrentPosition().GetX();
                         double y = plan.GetCurrentPosition().GetY();
                         dibujosAviones[i].Location = new Point((int)x, (int)y);
-                        dibujosAviones[i].Visible = (x >= -20 && x <= panelEspacioAereo.Width + 20 &&
-                                                     y >= -20 && y <= panelEspacioAereo.Height + 20);
+                        dibujosAviones[i].Visible = (!plan.EstaDestino() &&
+                             x >= -20 && x <= panelEspacioAereo.Width + 20 &&
+                             y >= -20 && y <= panelEspacioAereo.Height + 20);
                     }
                     i++;
                 }
@@ -436,7 +465,14 @@ namespace InterfazGrafica
             Graphics graphics = e.Graphics;
             graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-            Pen penTrayectoria = new Pen(Color.Gray, 1);
+            // Línea discontinua para la trayectoria pendiente
+            Pen penTrayectoria = new Pen(Color.LimeGreen, 2);
+            penTrayectoria.DashStyle = DashStyle.Custom;
+            penTrayectoria.DashPattern = new float[] { 10, 6 };
+
+            // Línea continua para la trayectoria recorrida
+            Pen penRecorrida = new Pen(Color.LimeGreen, 2);
+
             Font fontID = new Font("Arial", 9, FontStyle.Bold);
             Brush brushID = Brushes.White;
 
@@ -448,37 +484,40 @@ namespace InterfazGrafica
             for (int i = 0; i < this.listaVuelos.GetCount(); i++)
             {
                 FlightPlan plan = this.listaVuelos.GetFlightPlan(i);
-                if (plan != null)
+
+                if (plan != null && !plan.EstaDestino())
                 {
-                    double curX = plan.GetCurrentPosition().GetX() + centro;
-                    double curY = plan.GetCurrentPosition().GetY() + centro;
-                    double finX = plan.GetFinalPosition().GetX() + centro;
-                    double finY = plan.GetFinalPosition().GetY() + centro;
+                    float curX = (float)plan.GetCurrentPosition().GetX() + centro;
+                    float curY = (float)plan.GetCurrentPosition().GetY() + centro;
 
-                    double dx = finX - curX;
-                    double dy = finY - curY;
-                    double modulo = Math.Sqrt(dx * dx + dy * dy);
+                    float finX = (float)plan.GetFinalPosition().GetX() + centro;
+                    float finY = (float)plan.GetFinalPosition().GetY() + centro;
 
-                    if (modulo > 0.0001)
+                    // Dibujar la trayectoria pendiente con línea discontinua
+                    graphics.DrawLine(penTrayectoria, curX, curY, finX, finY);
+
+                    // Obtener las posiciones anteriores del avión
+                    Position[] historial = plan.GetHistorialPosiciones();
+
+                    float anteriorX = curX;
+                    float anteriorY = curY;
+
+                    // Dibujar la trayectoria recorrida con línea continua
+                    foreach (Position posicion in historial)
                     {
-                        double dirX = dx / modulo;
-                        double dirY = dy / modulo;
-                        double longitud = 2000.0;
+                        float x = (float)posicion.GetX() + centro;
+                        float y = (float)posicion.GetY() + centro;
 
-                        Point bordeIni = new Point(
-                            (int)Math.Round(curX - dirX * longitud),
-                            (int)Math.Round(curY - dirY * longitud)
-                        );
-                        Point bordeFin = new Point(
-                            (int)Math.Round(curX + dirX * longitud),
-                            (int)Math.Round(curY + dirY * longitud)
-                        );
+                        graphics.DrawLine(penRecorrida, anteriorX, anteriorY, x, y);
 
-                        graphics.DrawLine(penTrayectoria, bordeIni, bordeFin);
+                        anteriorX = x;
+                        anteriorY = y;
                     }
                 }
             }
+
             penTrayectoria.Dispose();
+            penRecorrida.Dispose();
 
             // Dibujar waypoints pasivos (si existen)
             List<Waypoint> waypoints = this.listaVuelos.GetWaypoints();
@@ -522,10 +561,9 @@ namespace InterfazGrafica
                 FlightPlan plan = this.listaVuelos.GetFlightPlan(i);
                 PictureBox pb = this.dibujosAviones[i];
 
-                if (plan != null)
+                if (plan != null && !plan.EstaDestino())
                 {
-                    pb.BackColor = Color.Transparent;
-                    pb.BorderStyle = BorderStyle.None;
+                    
 
                     int centroX = pb.Location.X + mitadAvion;
                     int centroY = pb.Location.Y + mitadAvion;
@@ -708,6 +746,13 @@ namespace InterfazGrafica
             FlightPlan avion = listaVuelos.GetFlightPlan(cmbAvionRumbo.SelectedIndex);
             if (avion == null) return;
 
+            // Comprueba que el avión sigue en el espacio aéreo
+            if (avion.EstaDestino())
+            {
+                new FormAviso("Aviso", "El avión ya ha salido del sector.").ShowDialog();
+                return;
+            }
+
             if (rbGrados.Checked)
             {
                 if (double.TryParse(txtGrados.Text.Replace(',', '.'),
@@ -716,7 +761,8 @@ namespace InterfazGrafica
                     out double grados))
                 {
                     avion.CambiarRumboGrados(grados);
-                    avion.ExtenderHastaBordeSector(panelEspacioAereo.Width, panelEspacioAereo.Height);
+                    avion.ExtenderHastaBordeSector(panelEspacioAereo.ClientSize.Width - 20,
+                                    panelEspacioAereo.ClientSize.Height - 20);
                 }
                 else
                 {
@@ -736,6 +782,8 @@ namespace InterfazGrafica
                 if (wp != null)
                 {
                     avion.DirigirAWaypoint(wp);
+                    avion.ExtenderHastaBordeSector(panelEspacioAereo.ClientSize.Width - 20,
+                              panelEspacioAereo.ClientSize.Height - 20);
                 }
             }
             else
@@ -743,7 +791,7 @@ namespace InterfazGrafica
                 new FormAviso("Aviso", "Marca si quieres cambiar el rumbo por grados o hacia un waypoint.").ShowDialog();
                 return;
             }
-
+            dibujosAviones[cmbAvionRumbo.SelectedIndex].Visible = !avion.EstaDestino();
             panelEspacioAereo.Invalidate();
         }
 

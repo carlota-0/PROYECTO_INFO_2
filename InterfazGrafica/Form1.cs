@@ -313,5 +313,19 @@ namespace InterfazGrafica
         // Cierra la sesión actual del controlador y regresa a la ventana de inicio de sesión
         private void btnCerrarSesion_Click(object sender, EventArgs e)
         {
+            FormAviso aviso = new FormAviso(
+        "Cerrar sesión",
+        "¿Estás seguro de que quieres cerrar sesión?\n" +
+        "Los datos no guardados se perderán.",
+        true);
+
+            DialogResult resultado = aviso.ShowDialog();
+
+            if (resultado == DialogResult.Yes)
+            {
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
         }
+    }
 }
