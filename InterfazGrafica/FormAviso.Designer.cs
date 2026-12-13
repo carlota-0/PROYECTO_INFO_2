@@ -40,12 +40,11 @@
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.Font = new Font("SimHei", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = SystemColors.ControlLightLight;
-            lblTitulo.Location = new Point(14, 16);
-            lblTitulo.Margin = new Padding(4, 0, 4, 0);
+            lblTitulo.Location = new Point(11, 12);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(120, 37);
+            lblTitulo.Size = new Size(75, 24);
             lblTitulo.TabIndex = 0;
             lblTitulo.Text = "AVISO";
             lblTitulo.TextAlign = ContentAlignment.TopCenter;
@@ -53,31 +52,29 @@
             // panel1
             // 
             panel1.BackColor = Color.LightBlue;
-            panel1.Location = new Point(35, 52);
-            panel1.Margin = new Padding(4, 4, 4, 4);
+            panel1.Location = new Point(27, 41);
             panel1.Name = "panel1";
-            panel1.Size = new Size(369, 13);
+            panel1.Size = new Size(327, 10);
             panel1.TabIndex = 1;
             panel1.Paint += panel1_Paint;
             // 
             // lblMensaje
             // 
             lblMensaje.AutoSize = true;
-            lblMensaje.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblMensaje.Font = new Font("SimHei", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblMensaje.ForeColor = SystemColors.ControlLightLight;
-            lblMensaje.Location = new Point(14, 70);
-            lblMensaje.Margin = new Padding(4, 0, 4, 0);
+            lblMensaje.Location = new Point(11, 55);
             lblMensaje.Name = "lblMensaje";
-            lblMensaje.Size = new Size(143, 31);
+            lblMensaje.Size = new Size(109, 20);
             lblMensaje.TabIndex = 2;
             lblMensaje.Text = "lblMensaje";
             // 
             // btnAceptar
             // 
-            btnAceptar.Location = new Point(243, 433);
-            btnAceptar.Margin = new Padding(4, 4, 4, 4);
+            btnAceptar.Font = new Font("SimHei", 9F);
+            btnAceptar.Location = new Point(187, 338);
             btnAceptar.Name = "btnAceptar";
-            btnAceptar.Size = new Size(146, 44);
+            btnAceptar.Size = new Size(112, 34);
             btnAceptar.TabIndex = 3;
             btnAceptar.Text = "Aceptar";
             btnAceptar.UseVisualStyleBackColor = true;
@@ -85,10 +82,10 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(451, 433);
-            btnCancelar.Margin = new Padding(4, 4, 4, 4);
+            btnCancelar.Font = new Font("SimHei", 9F);
+            btnCancelar.Location = new Point(347, 338);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(146, 44);
+            btnCancelar.Size = new Size(112, 34);
             btnCancelar.TabIndex = 4;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -99,23 +96,24 @@
             panel2.BackColor = Color.FromArgb(16, 22, 32);
             panel2.Controls.Add(lblTitulo);
             panel2.Controls.Add(lblMensaje);
-            panel2.Location = new Point(35, 101);
+            panel2.Font = new Font("SimHei", 9F);
+            panel2.Location = new Point(27, 79);
+            panel2.Margin = new Padding(2, 2, 2, 2);
             panel2.Name = "panel2";
-            panel2.Size = new Size(776, 301);
+            panel2.Size = new Size(597, 235);
             panel2.TabIndex = 5;
             panel2.Paint += panel2_Paint;
             // 
             // FormAviso
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
-            ClientSize = new Size(849, 556);
+            ClientSize = new Size(653, 434);
             Controls.Add(panel2);
             Controls.Add(btnCancelar);
             Controls.Add(btnAceptar);
             Controls.Add(panel1);
-            Margin = new Padding(4, 4, 4, 4);
             Name = "FormAviso";
             Text = "FormAviso";
             panel2.ResumeLayout(false);
