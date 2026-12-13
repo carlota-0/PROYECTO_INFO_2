@@ -69,11 +69,11 @@
             // txtPassword
             // 
             txtPassword.AccessibleName = "txtpassword";
-            txtPassword.Location = new Point(172, 311);
+            txtPassword.Location = new Point(172, 307);
             txtPassword.Margin = new Padding(5, 6, 5, 6);
             txtPassword.Name = "txtPassword";
             txtPassword.PasswordChar = '*';
-            txtPassword.PlaceholderText = "Introduce tu contraseña";
+            txtPassword.PlaceholderText = "   Introduce tu contraseña";
             txtPassword.Size = new Size(300, 39);
             txtPassword.TabIndex = 2;
             // 
@@ -84,7 +84,7 @@
             txtUsuario.Location = new Point(172, 184);
             txtUsuario.Margin = new Padding(5, 6, 5, 6);
             txtUsuario.Name = "txtUsuario";
-            txtUsuario.PlaceholderText = "Introduce tu usuario";
+            txtUsuario.PlaceholderText = "      Introduce tu usuario";
             txtUsuario.Size = new Size(300, 39);
             txtUsuario.TabIndex = 3;
             // 
@@ -142,7 +142,7 @@
             // 
             label5.AutoSize = true;
             label5.ForeColor = Color.LightBlue;
-            label5.Location = new Point(310, 32);
+            label5.Location = new Point(294, 31);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(47, 32);
