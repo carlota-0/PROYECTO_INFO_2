@@ -51,13 +51,13 @@
             dgvCompanias.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCompanias.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3 });
             dgvCompanias.GridColor = SystemColors.InactiveBorder;
-            dgvCompanias.Location = new Point(492, 36);
+            dgvCompanias.Location = new Point(487, 35);
             dgvCompanias.Margin = new Padding(2, 1, 2, 1);
             dgvCompanias.Name = "dgvCompanias";
             dgvCompanias.ReadOnly = true;
             dgvCompanias.RowHeadersWidth = 82;
             dgvCompanias.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCompanias.Size = new Size(472, 224);
+            dgvCompanias.Size = new Size(699, 289);
             dgvCompanias.TabIndex = 0;
             // 
             // Column1
@@ -86,36 +86,36 @@
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(156, 58);
+            txtNombre.Location = new Point(198, 57);
             txtNombre.Margin = new Padding(2, 1, 2, 1);
             txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(204, 28);
+            txtNombre.Size = new Size(204, 35);
             txtNombre.TabIndex = 1;
             txtNombre.TextChanged += txtNombre_TextChanged;
             // 
             // txtTelefono
             // 
-            txtTelefono.Location = new Point(156, 107);
+            txtTelefono.Location = new Point(199, 112);
             txtTelefono.Margin = new Padding(2, 1, 2, 1);
             txtTelefono.Name = "txtTelefono";
-            txtTelefono.Size = new Size(204, 28);
+            txtTelefono.Size = new Size(204, 35);
             txtTelefono.TabIndex = 2;
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(156, 156);
+            txtEmail.Location = new Point(198, 165);
             txtEmail.Margin = new Padding(2, 1, 2, 1);
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(204, 28);
+            txtEmail.Size = new Size(204, 35);
             txtEmail.TabIndex = 3;
             // 
             // btnInsertar
             // 
-            btnInsertar.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnInsertar.Location = new Point(50, 220);
+            btnInsertar.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnInsertar.Location = new Point(59, 233);
             btnInsertar.Margin = new Padding(2, 1, 2, 1);
             btnInsertar.Name = "btnInsertar";
-            btnInsertar.Size = new Size(110, 27);
+            btnInsertar.Size = new Size(110, 46);
             btnInsertar.TabIndex = 4;
             btnInsertar.Text = "Insertar";
             btnInsertar.UseVisualStyleBackColor = true;
@@ -123,11 +123,11 @@
             // 
             // btnEliminar
             // 
-            btnEliminar.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnEliminar.Location = new Point(198, 220);
+            btnEliminar.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnEliminar.Location = new Point(207, 233);
             btnEliminar.Margin = new Padding(2, 1, 2, 1);
             btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(110, 27);
+            btnEliminar.Size = new Size(110, 46);
             btnEliminar.TabIndex = 5;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = true;
@@ -135,11 +135,11 @@
             // 
             // btnCerrar
             // 
-            btnCerrar.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCerrar.Location = new Point(346, 220);
+            btnCerrar.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCerrar.Location = new Point(355, 233);
             btnCerrar.Margin = new Padding(2, 1, 2, 1);
             btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(110, 27);
+            btnCerrar.Size = new Size(110, 46);
             btnCerrar.TabIndex = 6;
             btnCerrar.Text = "Cerrar";
             btnCerrar.UseVisualStyleBackColor = true;
@@ -148,45 +148,45 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.ForeColor = SystemColors.ControlLightLight;
             label1.Location = new Point(50, 63);
             label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(62, 18);
+            label1.Size = new Size(119, 29);
             label1.TabIndex = 7;
             label1.Text = "NOMBRE";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.ForeColor = SystemColors.ControlLightLight;
             label2.Location = new Point(50, 112);
             label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(80, 18);
+            label2.Size = new Size(145, 29);
             label2.TabIndex = 8;
             label2.Text = "TELÉFONO";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label3.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label3.ForeColor = SystemColors.ControlLightLight;
             label3.Location = new Point(50, 161);
             label3.Margin = new Padding(2, 0, 2, 0);
             label3.Name = "label3";
-            label3.Size = new Size(62, 18);
+            label3.Size = new Size(91, 29);
             label3.TabIndex = 9;
             label3.Text = "E-MAIL";
             // 
             // FormCompanias
             // 
-            AutoScaleDimensions = new SizeF(9F, 18F);
+            AutoScaleDimensions = new SizeF(14F, 29F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
-            ClientSize = new Size(986, 321);
+            ClientSize = new Size(1304, 392);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -197,7 +197,7 @@
             Controls.Add(txtTelefono);
             Controls.Add(txtNombre);
             Controls.Add(dgvCompanias);
-            Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(2, 1, 2, 1);
             Name = "FormCompanias";
             Text = "FormCompanias";

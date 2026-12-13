@@ -43,11 +43,11 @@
             // 
             dgvLista.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvLista.Columns.AddRange(new DataGridViewColumn[] { ID, Compañía, Velocidad, actual, Column1, Column2 });
-            dgvLista.Location = new Point(61, 62);
+            dgvLista.Location = new Point(57, 55);
             dgvLista.Margin = new Padding(2, 1, 2, 1);
             dgvLista.Name = "dgvLista";
             dgvLista.RowHeadersWidth = 82;
-            dgvLista.Size = new Size(968, 306);
+            dgvLista.Size = new Size(1469, 400);
             dgvLista.TabIndex = 0;
             // 
             // ID
@@ -95,22 +95,22 @@
             // lblTotal
             // 
             lblTotal.AutoSize = true;
-            lblTotal.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTotal.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTotal.Location = new Point(498, 25);
             lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(62, 18);
+            lblTotal.Size = new Size(79, 29);
             lblTotal.TabIndex = 1;
             lblTotal.Text = "label1";
             // 
             // FormListaVuelos
             // 
-            AutoScaleDimensions = new SizeF(9F, 18F);
+            AutoScaleDimensions = new SizeF(14F, 29F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
-            ClientSize = new Size(1112, 441);
+            ClientSize = new Size(1622, 647);
             Controls.Add(lblTotal);
             Controls.Add(dgvLista);
-            Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(2, 1, 2, 1);
             Name = "FormListaVuelos";
             Text = "Lista de vuelos";

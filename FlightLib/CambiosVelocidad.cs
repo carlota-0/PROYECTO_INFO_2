@@ -4,79 +4,104 @@ using System.IO;
 
 namespace FlightLib
 {
-    // Guarda los cambios de velocidad de los vuelos y los escribe en un fichero de texto
     public class CambiosVelocidad
     {
-        private List<string> ids = new List<string>();
-        private List<string> companias = new List<string>();
-        private List<double> antiguas = new List<double>();
-        private List<double> nuevas = new List<double>();
+        private  List<FlightPlan> vuelos = new List<FlightPlan>();
 
-        // Apunta el cambio de velocidad de un vuelo
-        public void Anadir(string id, string compania, double antigua, double nueva)
+        public static CambiosVelocidad CrearDesdeVuelos(FlightPlanList lista)
         {
-            ids.Add(id);
-            companias.Add(compania);
-            antiguas.Add(antigua);
-            nuevas.Add(nueva);
+            CambiosVelocidad cambios = new CambiosVelocidad();
+
+            for (int i = 0; i < lista.GetCount(); i++)
+            {
+                FlightPlan vuelo = lista.GetFlightPlan(i);
+
+                if (vuelo.GetVelocidadInicial() != vuelo.GetVelocidad() ||
+                    vuelo.GetCambioTrayectoria() != "")
+                {
+                    cambios.vuelos.Add(vuelo);
+                }
+            }
+
+            return cambios;
         }
 
-        // Devuelve cuántos cambios hay apuntados
         public int GetCount()
         {
-            return ids.Count;
+            return vuelos.Count;
         }
 
-        // Añade al final del fichero cada cambio con el teléfono y email de la compañía del vuelo
-        // (si el fichero no existe, lo crea; si existe, conserva lo que ya tenía)
         public void GuardarEnArchivo(string rutaArchivo)
         {
-            GestionCompanias gc = new GestionCompanias();
+            GestionCompanias gestion = new GestionCompanias();
             bool bdAbierta = false;
+
             try
             {
-                bdAbierta = gc.Iniciar();
-            }
-            catch
-            {
-                bdAbierta = false;
-            }
-
-            StreamWriter w = new StreamWriter(rutaArchivo, true); // true = añade al final sin borrar lo anterior
-            try
-            {
-                w.WriteLine("CAMBIOS DE VELOCIDAD - " + DateTime.Now.ToString("dd/MM/yyyy HH:mm"));
-                w.WriteLine("========================================");
-
-                for (int i = 0; i < ids.Count; i++)
+                try
                 {
-                    string telefono = "Compañía no registrada";
-                    string email = "Compañía no registrada";
+                    bdAbierta = gestion.Iniciar();
+                }
+                catch
+                {
+                    bdAbierta = false;
+                }
 
-                    if (bdAbierta)
+                using (StringWriter informe = new StringWriter())
+                {
+                    informe.WriteLine("CAMBIOS DE VUELO - " +
+                                      DateTime.Now.ToString("dd/MM/yyyy HH:mm"));
+                    informe.WriteLine("========================================");
+
+                    foreach (FlightPlan vuelo in vuelos)
                     {
-                        Compania c = gc.Buscar(companias[i]);
-                        if (c != null)
+                        string nombreCompania = vuelo.GetCompany();
+                        string telefono = "No disponible";
+                        string email = "No disponible";
+
+                        if (bdAbierta)
                         {
-                            telefono = c.GetTelefono();
-                            email = c.GetEmail();
+                            Compania compania = gestion.Buscar(nombreCompania);
+
+                            if (compania != null)
+                            {
+                                telefono = compania.GetTelefono();
+                                email = compania.GetEmail();
+                            }
                         }
+
+                        informe.WriteLine("Vuelo: " + vuelo.GetId());
+                        informe.WriteLine("Compañía: " + nombreCompania);
+                        informe.WriteLine("Teléfono: " + telefono);
+                        informe.WriteLine("Email: " + email);
+
+                        double inicial = vuelo.GetVelocidadInicial();
+                        double definitiva = vuelo.GetVelocidad();
+
+                        if (inicial != definitiva)
+                        {
+                            informe.WriteLine("Velocidad inicial: " +
+                                              inicial.ToString("R"));
+                            informe.WriteLine("Velocidad definitiva: " +
+                                              definitiva.ToString("R"));
+                        }
+
+                        string trayectoria = vuelo.GetCambioTrayectoria();
+
+                        if (trayectoria != "")
+                        {
+                            informe.WriteLine("Trayectoria definitiva: " + trayectoria);
+                        }
+
+                        informe.WriteLine("----------------------------------------");
                     }
 
-                    w.WriteLine("Vuelo: " + ids[i]);
-                    w.WriteLine("Compañía: " + companias[i]);
-                    w.WriteLine("Teléfono: " + telefono);
-                    w.WriteLine("Email: " + email);
-                    w.WriteLine("Velocidad anterior: " + antiguas[i].ToString("F2"));
-                    w.WriteLine("Velocidad nueva: " + nuevas[i].ToString("F2"));
-                    w.WriteLine("----------------------------------------");
+                    File.WriteAllText(rutaArchivo, informe.ToString());
                 }
-                w.WriteLine("");
             }
             finally
             {
-                w.Close();
-                gc.Cerrar();
+                gestion.Cerrar();
             }
         }
     }

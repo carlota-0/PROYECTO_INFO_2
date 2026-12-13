@@ -54,7 +54,7 @@
             // 
             panel1.BackColor = Color.LightBlue;
             panel1.Location = new Point(35, 52);
-            panel1.Margin = new Padding(4, 4, 4, 4);
+            panel1.Margin = new Padding(4);
             panel1.Name = "panel1";
             panel1.Size = new Size(369, 13);
             panel1.TabIndex = 1;
@@ -74,10 +74,10 @@
             // 
             // btnAceptar
             // 
-            btnAceptar.Location = new Point(243, 433);
-            btnAceptar.Margin = new Padding(4, 4, 4, 4);
+            btnAceptar.Location = new Point(827, 117);
+            btnAceptar.Margin = new Padding(4);
             btnAceptar.Name = "btnAceptar";
-            btnAceptar.Size = new Size(146, 44);
+            btnAceptar.Size = new Size(146, 77);
             btnAceptar.TabIndex = 3;
             btnAceptar.Text = "Aceptar";
             btnAceptar.UseVisualStyleBackColor = true;
@@ -85,10 +85,10 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(451, 433);
-            btnCancelar.Margin = new Padding(4, 4, 4, 4);
+            btnCancelar.Location = new Point(827, 232);
+            btnCancelar.Margin = new Padding(4);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(146, 44);
+            btnCancelar.Size = new Size(146, 77);
             btnCancelar.TabIndex = 4;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -96,12 +96,13 @@
             // 
             // panel2
             // 
+            panel2.AutoScroll = true;
             panel2.BackColor = Color.FromArgb(16, 22, 32);
             panel2.Controls.Add(lblTitulo);
             panel2.Controls.Add(lblMensaje);
             panel2.Location = new Point(35, 101);
             panel2.Name = "panel2";
-            panel2.Size = new Size(776, 301);
+            panel2.Size = new Size(750, 482);
             panel2.TabIndex = 5;
             panel2.Paint += panel2_Paint;
             // 
@@ -110,12 +111,12 @@
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
-            ClientSize = new Size(849, 556);
+            ClientSize = new Size(1123, 611);
             Controls.Add(panel2);
             Controls.Add(btnCancelar);
             Controls.Add(btnAceptar);
             Controls.Add(panel1);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "FormAviso";
             Text = "FormAviso";
             panel2.ResumeLayout(false);

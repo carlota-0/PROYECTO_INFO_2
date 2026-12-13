@@ -45,7 +45,7 @@
             dgvVuelos.Name = "dgvVuelos";
             dgvVuelos.ReadOnly = true;
             dgvVuelos.RowHeadersWidth = 62;
-            dgvVuelos.Size = new Size(462, 192);
+            dgvVuelos.Size = new Size(531, 231);
             dgvVuelos.TabIndex = 0;
             dgvVuelos.CellClick += dgvVuelos_CellClick;
             // 
@@ -75,12 +75,12 @@
             // 
             // FormDatosVuelos
             // 
-            AutoScaleDimensions = new SizeF(9F, 18F);
+            AutoScaleDimensions = new SizeF(14F, 29F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
-            ClientSize = new Size(633, 324);
+            ClientSize = new Size(799, 477);
             Controls.Add(dgvVuelos);
-            Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormDatosVuelos";
             Text = "FormDatosVuelos";

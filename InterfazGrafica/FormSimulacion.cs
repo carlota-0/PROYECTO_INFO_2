@@ -282,11 +282,12 @@ namespace InterfazGrafica
         {
             ReiniciarSimulacion();
         }
+
         // Predice los conflictos futuros, muestra qué parejas de vuelos entrarán en conflicto 
         //y las velocidades que se proponen para evitarlo (sin aplicarlas)
         private void btnPredecir_Click(object sender, EventArgs e)
         {
-            // si ya hay cruces dibujadas, esta pulsación las quita y termina
+            // Si las cruces ya están visibles, las quitamos.
             if (mostrandoCruces)
             {
                 mostrandoCruces = false;
@@ -296,30 +297,32 @@ namespace InterfazGrafica
                 return;
             }
 
-            List<string> conflictos = listaVuelos.DetectarConflictos(distanciaSeg);
+            cruces = listaVuelos.PuntosConflicto(distanciaSeg, out textosCruces);
 
-            // Si no hay conflictos, no hay nada que proponer
-            if (conflictos.Count == 0)
+            if (cruces.Count == 0)
             {
-                new FormAviso("Aviso", "No se producirá ningún conflicto.").ShowDialog();
+                new FormAviso("Predicción de conflictos",
+                              "No se prevén conflictos.").ShowDialog(this);
                 return;
             }
 
-            // NUEVO: guardamos los puntos de conflicto y activamos las cruces
-            cruces = listaVuelos.PuntosConflicto(distanciaSeg, out textosCruces);
             mostrandoCruces = true;
-            panelEspacioAereo.Refresh();   // repinta ya, para que se vean antes de que salga el MessageBox
+            panelEspacioAereo.Refresh();
 
-            string mensaje = "Se produce conflicto entre:\n";
-            for (int i = 0; i < conflictos.Count; i++)
+            string mensaje = "";
+
+            for (int i = 0; i < cruces.Count; i++)
             {
-                mensaje += "• " + conflictos[i] + "\n";
+                Position punto = cruces[i];
+
+                mensaje += "Conflicto entre " + textosCruces[i] +
+                           ". Punto (" + punto.GetX().ToString("F0") +
+                           ", " + punto.GetY().ToString("F0") + ")\n";
             }
 
             bool resuelto;
             double[] propuestas = listaVuelos.ProponerVelocidades(distanciaSeg, out resuelto);
 
-            //Velocidades propuestas: solo los vuelos que cambiarían
             mensaje += "\nVelocidades propuestas:\n";
             bool hayCambios = false;
 
@@ -343,7 +346,7 @@ namespace InterfazGrafica
                 mensaje += "\nAviso: Aun con estas velocidades quedarían conflictos sin resolver.\n";
             }
 
-            new FormAviso("Aviso", mensaje).ShowDialog();
+            new FormAviso("Predicción de conflictos", mensaje).ShowDialog(this);
         }
 
         private void btnAplicarVel_Click(object sender, EventArgs e)
@@ -563,7 +566,7 @@ namespace InterfazGrafica
 
                 if (plan != null && !plan.EstaDestino())
                 {
-                    
+
 
                     int centroX = pb.Location.X + mitadAvion;
                     int centroY = pb.Location.Y + mitadAvion;
@@ -863,6 +866,82 @@ namespace InterfazGrafica
 
             ActualizarCombosRumbo();
             panelEspacioAereo.Invalidate();
+        }
+
+        private void btnGuardarCambiosVuelo_Click(object sender, EventArgs e)
+        {
+            CambiosVelocidad cambios = CambiosVelocidad.CrearDesdeVuelos(listaVuelos);
+
+            if (cambios.GetCount() == 0)
+            {
+                MessageBox.Show(this,
+                                "No hay cambios de velocidad ni de trayectoria para guardar.",
+                                "Cambios de vuelo",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult respuesta = MessageBox.Show(
+                this,
+                "Se guardarán los cambios definitivos de " + cambios.GetCount() +
+                " vuelo(s).\n¿Quieres generar el fichero?",
+                "Confirmar guardado",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
+
+            if (respuesta != DialogResult.Yes)
+            {
+                return;
+            }
+
+            using (SaveFileDialog dialogo = new SaveFileDialog())
+            {
+                dialogo.Title = "Guardar cambios de vuelo";
+                dialogo.Filter = "Archivos de texto (*.txt)|*.txt";
+                dialogo.FileName = "Cambios_Vuelo.txt";
+                dialogo.OverwritePrompt = true;
+                dialogo.RestoreDirectory = true;
+
+                if (dialogo.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                try
+                {
+                    cambios.GuardarEnArchivo(dialogo.FileName);
+                    MessageBox.Show(this,
+                                    "Fichero guardado en:\n" + dialogo.FileName,
+                                    "Cambios de vuelo",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this,
+                                    "No se pudo guardar el fichero.\n" + ex.Message,
+                                    "Error al guardar",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnCompanias_Click(object sender, EventArgs e)
+        {
+            PararAutomatica();
+
+            using (FormCompanias formulario = new FormCompanias())
+            {
+                formulario.ShowDialog(this);
+            }
+        }
+
+        private void groupBox3_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

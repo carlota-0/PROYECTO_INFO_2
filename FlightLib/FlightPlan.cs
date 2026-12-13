@@ -12,6 +12,9 @@ namespace FlightLib
         private Position currentPosition;
         private Position finalPosition;
         private double velocidad;
+        private double velocidadInicial;
+        private string cambioTrayectoria = "";
+        private Stack<string> historialTrayectorias = new Stack<string>();
         private Stack<Position> historialPosiciones;
         private Stack<Position> historialDestinos;
         private bool sectorPreparado = false;
@@ -29,6 +32,7 @@ namespace FlightLib
             this.velocidad = velocidad;
             this.historialPosiciones = new Stack<Position>();
             this.historialDestinos = new Stack<Position>();
+            this.velocidadInicial = velocidad;
         }
 
         //GETTERS Y SETTERS
@@ -50,6 +54,25 @@ namespace FlightLib
         { return velocidad; }
         public void SetVelocidad(double velocidad)
         { this.velocidad = velocidad; }
+
+        public double GetVelocidadInicial()
+        {
+            return velocidadInicial;
+        }
+
+        public string GetCambioTrayectoria()
+        {
+            return cambioTrayectoria;
+        }
+
+        private void GuardarEstadoAnterior()
+        {
+            historialPosiciones.Push(
+                new Position(currentPosition.GetX(), currentPosition.GetY()));
+            historialDestinos.Push(
+                new Position(finalPosition.GetX(), finalPosition.GetY()));
+            historialTrayectorias.Push(cambioTrayectoria);
+        }
 
         // Devuelve las posiciones anteriores del avión
         public Position[] GetHistorialPosiciones()
@@ -151,8 +174,8 @@ namespace FlightLib
         {
             //Calculamos las razones trigonométricas
             double hipotenusa = Math.Sqrt((finalPosition.GetX() - currentPosition.GetX()) * (finalPosition.GetX() - currentPosition.GetX()) + (finalPosition.GetY() - currentPosition.GetY()) * (finalPosition.GetY() - currentPosition.GetY()));
-            historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
-            historialDestinos.Push(new Position(finalPosition.GetX(), finalPosition.GetY()));
+            GuardarEstadoAnterior();
+
 
             if (hipotenusa == 0)
                 return;
@@ -185,6 +208,7 @@ namespace FlightLib
                 {
                     finalPosition = historialDestinos.Pop();
                 }
+                cambioTrayectoria = historialTrayectorias.Pop();
                 return true;
             }
             return false;
@@ -205,7 +229,11 @@ namespace FlightLib
 
             this.historialPosiciones.Clear(); //vacia su historial de movimientos
             this.historialDestinos.Clear();
+            cambioTrayectoria = "";
+            historialTrayectorias.Clear();
         }
+
+
         // CAMBIO DE RUMBO Y WAYPOINTS
         //-----------------------------
 
@@ -217,9 +245,9 @@ namespace FlightLib
             double rad = rumboGrados * Math.PI / 180.0;
             double nuevoX = currentPosition.GetX() + longitudTrayecto * Math.Cos(rad);
             double nuevoY = currentPosition.GetY() + longitudTrayecto * Math.Sin(rad);
-            historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
-            historialDestinos.Push(new Position(finalPosition.GetX(), finalPosition.GetY()));
+            GuardarEstadoAnterior();
             this.finalPosition = new Position(nuevoX, nuevoY);
+            cambioTrayectoria = "Rumbo absoluto de " + rumboGrados + "°";
         }
 
         // Gira el rumbo actual del avión un número de grados relativos
@@ -233,9 +261,9 @@ namespace FlightLib
 
             double nuevoX = currentPosition.GetX() + longitudTrayecto * Math.Cos(nuevoAnguloRad);
             double nuevoY = currentPosition.GetY() + longitudTrayecto * Math.Sin(nuevoAnguloRad);
-            historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
-            historialDestinos.Push(new Position(finalPosition.GetX(), finalPosition.GetY()));
+            GuardarEstadoAnterior();
             this.finalPosition = new Position(nuevoX, nuevoY);
+            cambioTrayectoria = "Giro relativo de " + deltaGrados + "°";
         }
 
         // Fija las coordenadas de un Waypoint como nuevo punto objetivo hacia el que avanzará el avión.
@@ -262,9 +290,10 @@ namespace FlightLib
             double distanciaBorde = 2000.0;
             double finX = curX + dirX * distanciaBorde;
             double finY = curY + dirY * distanciaBorde;
-            historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
-            historialDestinos.Push(new Position(finalPosition.GetX(), finalPosition.GetY()));
+            GuardarEstadoAnterior();
             this.finalPosition = new Position(finX, finY);
+            cambioTrayectoria = "Hacia waypoint " + wp.GetNombre() +
+                    " (" + wp.GetX() + ", " + wp.GetY() + ")";
         }
 
         //CÁLCULO DISTANCIA Y DETECCIÓN CONFLICTOS

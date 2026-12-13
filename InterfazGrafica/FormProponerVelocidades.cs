@@ -119,19 +119,10 @@ namespace InterfazGrafica
                 }
             }
 
-            // Apuntamos los vuelos cuya velocidad ha cambiado
-            CambiosVelocidad cambios = new CambiosVelocidad();
-            for (int i = 0; i < cantidad; i++)
-            {
-                if (Math.Abs(nuevas[i] - originales[i]) > 0.001)
-                {
-                    FlightPlan plan = listaVuelos.GetFlightPlan(i);
-                    cambios.Anadir(plan.GetId(), plan.GetCompany(), originales[i], nuevas[i]);
-                }
-            }
-
-            // Preguntamos si quiere generar el fichero (antes de cerrar el formulario)
-            OfrecerFichero(cambios);
+            this.DialogResult = DialogResult.OK;
+            new FormAviso("Aviso",
+                          "Se han aplicado los cambios a las velocidades de los vuelos.")
+                .ShowDialog();
 
             this.DialogResult = DialogResult.OK;
             new FormAviso("Aviso", "Se han aplicado los cambios a las velocidades de los vuelos.").ShowDialog();
@@ -144,37 +135,7 @@ namespace InterfazGrafica
             new FormAviso("Aviso", "No se han aplicado cambios a las velocidades de los vuelos.").ShowDialog();
         }
 
-        // Pregunta si se quiere guardar los cambios y, si la respuesta es sí, los añade al fichero de cambios
-        private void OfrecerFichero(CambiosVelocidad cambios)
-        {
-            if (cambios.GetCount() == 0)
-            {
-                return;
-            }
-
-            DialogResult respuesta = MessageBox.Show(
-                "Se ha cambiado la velocidad de " + cambios.GetCount() + " vuelo(s).\n" +
-                "¿Quieres añadir los cambios al fichero de cambios de velocidad?",
-                "Fichero de cambios", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (respuesta == DialogResult.No)
-            {
-                return;
-            }
-
-            // El fichero está siempre en la carpeta donde se ejecuta el programa
-            string ruta = Application.StartupPath + "\\Cambios_Velocidad.txt";
-
-            try
-            {
-                cambios.GuardarEnArchivo(ruta);
-                new FormAviso("Aviso", "Cambios añadidos al fichero:\n" + ruta).ShowDialog();
-            }
-            catch (Exception ex)
-            {
-                new FormAviso("Aviso", "Error al guardar el fichero: " + ex.Message).ShowDialog();
-            }
-        }
+       
 
         private void dgvPropuestas_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {

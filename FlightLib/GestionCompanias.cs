@@ -14,16 +14,12 @@ namespace FlightLib
     public class GestionCompanias
     {
         private SQLiteConnection cnx;
-        private string rutaBaseDatos = "usuarios.db";
+        private string rutaBaseDatos = "companias.db";
 
         // Abre la conexión con la base de datos y crea la tabla de compañías si todavía no existe.
         // Parámetros: ninguno. Devuelve: true si se abre correctamente, false si no existe el archivo.
         public bool Iniciar()
         {
-            if (!File.Exists(rutaBaseDatos))
-            {
-                return false;
-            }
             cnx = new SQLiteConnection("Data Source=" + rutaBaseDatos);
             cnx.Open();
 
