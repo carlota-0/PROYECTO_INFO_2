@@ -72,10 +72,11 @@
             // 
             // btnAceptar
             // 
-            btnAceptar.Location = new Point(827, 117);
+            btnAceptar.Font = new Font("SimHei", 9F);
+            btnAceptar.Location = new Point(193, 500);
             btnAceptar.Margin = new Padding(4);
             btnAceptar.Name = "btnAceptar";
-            btnAceptar.Size = new Size(146, 77);
+            btnAceptar.Size = new Size(146, 44);
             btnAceptar.TabIndex = 3;
             btnAceptar.Text = "Aceptar";
             btnAceptar.UseVisualStyleBackColor = true;
@@ -83,10 +84,11 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(827, 232);
+            btnCancelar.Font = new Font("SimHei", 9F);
+            btnCancelar.Location = new Point(393, 500);
             btnCancelar.Margin = new Padding(4);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(146, 77);
+            btnCancelar.Size = new Size(146, 44);
             btnCancelar.TabIndex = 4;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -100,9 +102,9 @@
             panel2.Controls.Add(lblMensaje);
             panel2.Font = new Font("SimHei", 9F);
             panel2.Location = new Point(27, 79);
-            panel2.Margin = new Padding(2, 2, 2, 2);
+            panel2.Margin = new Padding(2);
             panel2.Name = "panel2";
-            panel2.Size = new Size(750, 482);
+            panel2.Size = new Size(726, 363);
             panel2.TabIndex = 5;
             panel2.Paint += panel2_Paint;
             // 
@@ -111,7 +113,7 @@
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
-            ClientSize = new Size(1123, 611);
+            ClientSize = new Size(827, 611);
             Controls.Add(panel2);
             Controls.Add(btnCancelar);
             Controls.Add(btnAceptar);

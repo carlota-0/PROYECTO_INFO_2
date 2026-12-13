@@ -47,7 +47,7 @@
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new Font("SimHei", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = Color.Azure;
-            lblTitulo.Location = new Point(188, 70);
+            lblTitulo.Location = new Point(212, 80);
             lblTitulo.Name = "lblTitulo";
             lblTitulo.Size = new Size(250, 28);
             lblTitulo.TabIndex = 0;
@@ -58,7 +58,7 @@
             lblSubtitulo.AutoSize = true;
             lblSubtitulo.Font = new Font("SimHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSubtitulo.ForeColor = Color.Azure;
-            lblSubtitulo.Location = new Point(135, 115);
+            lblSubtitulo.Location = new Point(159, 125);
             lblSubtitulo.Name = "lblSubtitulo";
             lblSubtitulo.Size = new Size(350, 18);
             lblSubtitulo.TabIndex = 1;
@@ -67,7 +67,7 @@
             // panelRuta
             // 
             panelRuta.BackColor = Color.DarkBlue;
-            panelRuta.Location = new Point(120, 193);
+            panelRuta.Location = new Point(144, 203);
             panelRuta.Name = "panelRuta";
             panelRuta.Size = new Size(360, 3);
             panelRuta.TabIndex = 2;
@@ -75,7 +75,7 @@
             // panelProgreso
             // 
             panelProgreso.BackColor = Color.LightBlue;
-            panelProgreso.Location = new Point(120, 193);
+            panelProgreso.Location = new Point(144, 203);
             panelProgreso.Name = "panelProgreso";
             panelProgreso.Size = new Size(0, 3);
             panelProgreso.TabIndex = 3;
@@ -86,7 +86,7 @@
             lblAvion.BackColor = Color.Black;
             lblAvion.Font = new Font("Segoe UI", 16F);
             lblAvion.ForeColor = SystemColors.ButtonHighlight;
-            lblAvion.Location = new Point(103, 168);
+            lblAvion.Location = new Point(127, 178);
             lblAvion.Name = "lblAvion";
             lblAvion.Size = new Size(64, 45);
             lblAvion.TabIndex = 4;
@@ -97,7 +97,7 @@
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
-            ClientSize = new Size(619, 311);
+            ClientSize = new Size(676, 346);
             Controls.Add(lblAvion);
             Controls.Add(panelProgreso);
             Controls.Add(panelRuta);

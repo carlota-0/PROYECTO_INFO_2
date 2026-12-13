@@ -78,7 +78,7 @@ namespace InterfazGrafica
             // 
             btnMover.BackColor = SystemColors.ControlLightLight;
             btnMover.ForeColor = Color.Black;
-            btnMover.Location = new Point(437, 75);
+            btnMover.Location = new Point(435, 46);
             btnMover.Name = "btnMover";
             btnMover.Size = new Size(177, 93);
             btnMover.TabIndex = 0;
@@ -90,7 +90,7 @@ namespace InterfazGrafica
             // 
             btnReiniciar.BackColor = SystemColors.ControlLightLight;
             btnReiniciar.ForeColor = Color.Black;
-            btnReiniciar.Location = new Point(837, 73);
+            btnReiniciar.Location = new Point(835, 44);
             btnReiniciar.Name = "btnReiniciar";
             btnReiniciar.Size = new Size(171, 95);
             btnReiniciar.TabIndex = 0;
@@ -101,7 +101,7 @@ namespace InterfazGrafica
             // btnAuto
             // 
             btnAuto.ForeColor = Color.Black;
-            btnAuto.Location = new Point(28, 73);
+            btnAuto.Location = new Point(26, 44);
             btnAuto.Name = "btnAuto";
             btnAuto.Size = new Size(171, 95);
             btnAuto.TabIndex = 2;
@@ -113,7 +113,7 @@ namespace InterfazGrafica
             // 
             btnDetener.Enabled = false;
             btnDetener.ForeColor = Color.Black;
-            btnDetener.Location = new Point(233, 75);
+            btnDetener.Location = new Point(231, 46);
             btnDetener.Name = "btnDetener";
             btnDetener.Size = new Size(171, 93);
             btnDetener.TabIndex = 3;
@@ -142,9 +142,9 @@ namespace InterfazGrafica
             // 
             btnAplicarVel.Font = new Font("Segoe UI Semibold", 7.875F, FontStyle.Bold);
             btnAplicarVel.ForeColor = SystemColors.ActiveCaptionText;
-            btnAplicarVel.Location = new Point(28, 232);
+            btnAplicarVel.Location = new Point(31, 159);
             btnAplicarVel.Name = "btnAplicarVel";
-            btnAplicarVel.Size = new Size(299, 58);
+            btnAplicarVel.Size = new Size(299, 41);
             btnAplicarVel.TabIndex = 4;
             btnAplicarVel.Text = "⇄ Cambiar velocidades";
             btnAplicarVel.UseVisualStyleBackColor = true;
@@ -154,9 +154,9 @@ namespace InterfazGrafica
             // 
             btnPredecir.Font = new Font("Segoe UI Semibold", 7.875F, FontStyle.Bold);
             btnPredecir.ForeColor = SystemColors.ActiveCaptionText;
-            btnPredecir.Location = new Point(28, 313);
+            btnPredecir.Location = new Point(31, 221);
             btnPredecir.Name = "btnPredecir";
-            btnPredecir.Size = new Size(299, 58);
+            btnPredecir.Size = new Size(299, 41);
             btnPredecir.TabIndex = 5;
             btnPredecir.Text = "⚠ Predecir Conflicto";
             btnPredecir.UseVisualStyleBackColor = true;
@@ -165,7 +165,7 @@ namespace InterfazGrafica
             // btnDeshacer
             // 
             btnDeshacer.ForeColor = Color.Black;
-            btnDeshacer.Location = new Point(638, 75);
+            btnDeshacer.Location = new Point(636, 46);
             btnDeshacer.Name = "btnDeshacer";
             btnDeshacer.Size = new Size(170, 93);
             btnDeshacer.TabIndex = 6;
@@ -189,9 +189,9 @@ namespace InterfazGrafica
             // 
             btnListaVuelos.Font = new Font("Segoe UI Semibold", 7.875F, FontStyle.Bold);
             btnListaVuelos.ForeColor = SystemColors.ActiveCaptionText;
-            btnListaVuelos.Location = new Point(28, 62);
+            btnListaVuelos.Location = new Point(31, 41);
             btnListaVuelos.Name = "btnListaVuelos";
-            btnListaVuelos.Size = new Size(299, 58);
+            btnListaVuelos.Size = new Size(299, 41);
             btnListaVuelos.TabIndex = 8;
             btnListaVuelos.Text = "☰ Lista de Vuelos";
             btnListaVuelos.UseVisualStyleBackColor = true;
@@ -206,9 +206,9 @@ namespace InterfazGrafica
             groupBox1.Controls.Add(rbWaypoint);
             groupBox1.Controls.Add(rbGrados);
             groupBox1.Controls.Add(cmbAvionRumbo);
-            groupBox1.Font = new Font("Microsoft Sans Serif", 10.125F);
+            groupBox1.Font = new Font("SimHei", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             groupBox1.ForeColor = SystemColors.ControlLightLight;
-            groupBox1.Location = new Point(1073, 513);
+            groupBox1.Location = new Point(1073, 400);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(363, 328);
             groupBox1.TabIndex = 9;
@@ -221,14 +221,14 @@ namespace InterfazGrafica
             cmbWaypoint.FormattingEnabled = true;
             cmbWaypoint.Location = new Point(188, 180);
             cmbWaypoint.Name = "cmbWaypoint";
-            cmbWaypoint.Size = new Size(128, 39);
+            cmbWaypoint.Size = new Size(128, 28);
             cmbWaypoint.TabIndex = 5;
             // 
             // txtGrados
             // 
             txtGrados.Location = new Point(188, 130);
             txtGrados.Name = "txtGrados";
-            txtGrados.Size = new Size(128, 38);
+            txtGrados.Size = new Size(128, 30);
             txtGrados.TabIndex = 4;
             // 
             // btnAplicarRumbo
@@ -245,9 +245,10 @@ namespace InterfazGrafica
             // rbWaypoint
             // 
             rbWaypoint.AutoSize = true;
+            rbWaypoint.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             rbWaypoint.Location = new Point(28, 184);
             rbWaypoint.Name = "rbWaypoint";
-            rbWaypoint.Size = new Size(169, 35);
+            rbWaypoint.Size = new Size(117, 26);
             rbWaypoint.TabIndex = 2;
             rbWaypoint.TabStop = true;
             rbWaypoint.Text = "WayPoint:";
@@ -256,9 +257,10 @@ namespace InterfazGrafica
             // rbGrados
             // 
             rbGrados.AutoSize = true;
+            rbGrados.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             rbGrados.Location = new Point(28, 130);
             rbGrados.Name = "rbGrados";
-            rbGrados.Size = new Size(142, 35);
+            rbGrados.Size = new Size(99, 26);
             rbGrados.TabIndex = 1;
             rbGrados.TabStop = true;
             rbGrados.Text = "Grados:";
@@ -270,7 +272,7 @@ namespace InterfazGrafica
             cmbAvionRumbo.FormattingEnabled = true;
             cmbAvionRumbo.Location = new Point(28, 54);
             cmbAvionRumbo.Name = "cmbAvionRumbo";
-            cmbAvionRumbo.Size = new Size(288, 39);
+            cmbAvionRumbo.Size = new Size(288, 28);
             cmbAvionRumbo.TabIndex = 0;
             // 
             // btnGuardarCambiosVuelo
@@ -289,9 +291,9 @@ namespace InterfazGrafica
             // 
             btnCompanias.Font = new Font("Segoe UI Semibold", 7.875F, FontStyle.Bold);
             btnCompanias.ForeColor = SystemColors.ActiveCaptionText;
-            btnCompanias.Location = new Point(28, 145);
+            btnCompanias.Location = new Point(31, 99);
             btnCompanias.Name = "btnCompanias";
-            btnCompanias.Size = new Size(299, 58);
+            btnCompanias.Size = new Size(299, 41);
             btnCompanias.TabIndex = 11;
             btnCompanias.Text = "✈ Compañias";
             btnCompanias.UseVisualStyleBackColor = true;
@@ -301,11 +303,11 @@ namespace InterfazGrafica
             // 
             label1.AutoSize = true;
             label1.BackColor = SystemColors.ActiveCaptionText;
-            label1.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold);
+            label1.Font = new Font("SimHei", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(224, 224, 224);
-            label1.Location = new Point(293, 9);
+            label1.Location = new Point(388, 20);
             label1.Name = "label1";
-            label1.Size = new Size(432, 41);
+            label1.Size = new Size(333, 22);
             label1.TabIndex = 12;
             label1.Text = "      🌍 DECONFLICTING TOOL";
             // 
@@ -317,11 +319,11 @@ namespace InterfazGrafica
             groupBox2.Controls.Add(btnMover);
             groupBox2.Controls.Add(btnDeshacer);
             groupBox2.Controls.Add(btnReiniciar);
-            groupBox2.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
+            groupBox2.Font = new Font("SimHei", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox2.ForeColor = Color.White;
-            groupBox2.Location = new Point(18, 785);
+            groupBox2.Location = new Point(18, 784);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1027, 215);
+            groupBox2.Size = new Size(1027, 170);
             groupBox2.TabIndex = 13;
             groupBox2.TabStop = false;
             groupBox2.Text = "Control de simulación";
@@ -333,11 +335,11 @@ namespace InterfazGrafica
             groupBox3.Controls.Add(btnCompanias);
             groupBox3.Controls.Add(btnAplicarVel);
             groupBox3.Controls.Add(btnPredecir);
-            groupBox3.Font = new Font("Microsoft Sans Serif", 10.125F);
+            groupBox3.Font = new Font("SimHei", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             groupBox3.ForeColor = Color.White;
             groupBox3.Location = new Point(1073, 82);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(363, 407);
+            groupBox3.Size = new Size(363, 298);
             groupBox3.TabIndex = 14;
             groupBox3.TabStop = false;
             groupBox3.Text = "Gestión de vuelos";
@@ -348,9 +350,9 @@ namespace InterfazGrafica
             groupBox4.BackColor = Color.FromArgb(21, 31, 43);
             groupBox4.Controls.Add(btnGuardar);
             groupBox4.Controls.Add(btnGuardarCambiosVuelo);
-            groupBox4.Font = new Font("Microsoft Sans Serif", 10.125F);
+            groupBox4.Font = new Font("SimHei", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             groupBox4.ForeColor = Color.White;
-            groupBox4.Location = new Point(1073, 877);
+            groupBox4.Location = new Point(1070, 743);
             groupBox4.Name = "groupBox4";
             groupBox4.Size = new Size(366, 211);
             groupBox4.TabIndex = 15;
@@ -361,18 +363,18 @@ namespace InterfazGrafica
             // 
             label2.AutoSize = true;
             label2.BackColor = SystemColors.ActiveCaptionText;
-            label2.Font = new Font("Segoe UI Semibold", 8F, FontStyle.Bold);
+            label2.Font = new Font("SimHei", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(224, 224, 224);
-            label2.Location = new Point(367, 50);
+            label2.Location = new Point(471, 59);
             label2.Name = "label2";
-            label2.Size = new Size(323, 30);
+            label2.Size = new Size(268, 16);
             label2.TabIndex = 16;
             label2.Text = "Air Traffic Management System";
             // 
             // FormSimulacion
             // 
             BackColor = SystemColors.ActiveCaptionText;
-            ClientSize = new Size(1541, 1190);
+            ClientSize = new Size(1541, 973);
             Controls.Add(label2);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
